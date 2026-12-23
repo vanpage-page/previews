@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Unofficial website concept created by Vanpage for API Motors Ltd. Not affiliated with or endorsed by the business.">
+<title>API Motors Ltd — Unofficial Website Concept by Vanpage</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111827'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23EA580C' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:'Space Grotesk';src:url('./assets/fonts/grotesk.woff') format('woff');font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:'Manrope';src:url('./assets/fonts/manrope.woff') format('woff');font-weight:200 800;font-style:normal;font-display:swap}
+:root{--bg:#F8FAFC;--char:#111827;--char2:#1F2937;--amber:#EA580C;--amber2:#C2410C;--amberSoft:#FFF1E8;--ink:#111827;--muted:#52607A;--line:#E2E8F0;--white:#fff;--star:#F59E0B;
+--display:'Space Grotesk',system-ui,sans-serif;--body:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--body);color:var(--ink);background:var(--bg);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.08;letter-spacing:-.02em;margin:0}
+.wrap{width:min(1220px,100% - 40px);margin-inline:auto}
+section[id]{scroll-margin-top:96px}
+.skip{position:absolute;left:-999px;top:0;background:#fff;padding:8px 12px;z-index:100}.skip:focus{left:8px}
+
+.concept{background:#0B0F17;color:#E5E7EB;font-size:13px;line-height:1.45;border-bottom:3px solid var(--amber)}
+.concept .wrap{display:flex;gap:10px;align-items:center;justify-content:center;padding:9px 0;text-align:center;flex-wrap:wrap}
+.concept b{color:#fff;letter-spacing:.05em}
+.concept .tag{background:var(--amber);color:#fff;font-weight:800;font-size:12px;letter-spacing:.12em;padding:3px 8px;border-radius:3px;text-transform:uppercase}
+
+.hdr{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hdr .wrap{display:flex;align-items:center;gap:24px;height:78px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.brand .mark{width:44px;height:44px;border-radius:12px;background:var(--char);display:grid;place-items:center;flex:none;position:relative}
+.brand .mark svg{width:24px;height:24px}
+.brand .name{font-family:var(--display);font-size:23px;font-weight:700;letter-spacing:-.02em;line-height:1;color:var(--char)}
+.brand .sub{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--amber2);margin-top:4px;font-weight:700}
+.nav{display:flex;gap:28px}
+.nav a{text-decoration:none;font-size:15px;font-weight:700;color:#374151;padding:6px 0;border-bottom:2px solid transparent}
+.nav a:hover{color:var(--amber2);border-bottom-color:var(--amber)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:800;text-decoration:none;border-radius:10px;padding:13px 22px;font-size:15px;border:2px solid transparent;transition:transform .15s,background .15s,border-color .15s;white-space:nowrap;cursor:pointer;font-family:var(--body)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn:hover{transform:translateY(-1px)}
+.btn-amber{background:var(--amber);color:#fff;box-shadow:0 10px 24px -12px rgba(234,88,12,.8)}
+.btn-amber:hover{background:var(--amber2)}
+.btn-dark{background:var(--char);color:#fff}
+.btn-outline{border-color:#CBD5E1;color:var(--char);background:#fff}
+.btn-outline:hover{border-color:var(--char)}
+.btn-light{border-color:rgba(255,255,255,.4);color:#fff}
+.hdr .call{padding:11px 18px}
+.menu-btn{display:none;background:#fff;border:1px solid #CBD5E1;border-radius:10px;width:44px;height:44px;color:var(--char);align-items:center;justify-content:center;cursor:pointer}
+.menu-btn svg{width:22px;height:22px}
+.mnav{display:none;background:#fff;border-bottom:1px solid var(--line)}
+.mnav.open{display:block}
+.mnav a{display:block;text-decoration:none;padding:14px 20px;border-top:1px solid var(--line);font-weight:700}
+
+/* hero split */
+.hero{background:var(--bg);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0 0 0 58%;background:var(--char);z-index:0}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.02fr .98fr;gap:56px;align-items:center;padding:76px 0 84px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--amberSoft);color:var(--amber2);font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:7px 12px;border-radius:999px;margin-bottom:22px}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--amber);display:inline-block}
+.hero h1{font-size:clamp(44px,5.2vw,72px)}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero p.lead{font-size:18.5px;color:#475569;max-width:540px;margin:22px 0 30px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero-cta .btn{padding:16px 24px;font-size:16px}
+.makes{display:flex;gap:8px;flex-wrap:wrap;margin-top:30px;align-items:center}
+.makes small{font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-right:6px}
+.makes span{border:1px solid #CBD5E1;background:#fff;border-radius:8px;padding:6px 13px;font-family:var(--display);font-weight:600;font-size:14.5px}
+.hero-visual{position:relative}
+.hero-visual .frame{border-radius:22px;overflow:hidden;box-shadow:0 40px 70px -30px rgba(0,0,0,.55);aspect-ratio:4/4.4;background:#ddd}
+.hero-visual .frame img{width:100%;height:100%;object-fit:cover;object-position:45% 50%}
+.rating-float{position:absolute;left:-28px;bottom:28px;background:#fff;border-radius:16px;padding:16px 20px;box-shadow:0 24px 50px -20px rgba(0,0,0,.45);display:flex;gap:14px;align-items:center;border:1px solid var(--line)}
+.rating-float .big{font-family:var(--display);font-size:38px;font-weight:700;line-height:1;letter-spacing:-.03em}
+.rating-float .stars{color:var(--star);letter-spacing:1px;font-size:14px}
+.rating-float small{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
+.mot-float{position:absolute;right:-14px;top:26px;background:var(--amber);color:#fff;border-radius:14px;padding:12px 16px;box-shadow:0 20px 40px -18px rgba(0,0,0,.6)}
+.mot-float b{font-family:var(--display);font-size:24px;display:block;line-height:1}
+.mot-float small{font-size:12px;font-weight:700;opacity:.95}
+
+/* trust strip */
+.trust{background:var(--char);color:#fff}
+.trust .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr}
+.titem{display:flex;gap:14px;align-items:center;padding:26px 24px;border-left:1px solid rgba(255,255,255,.1)}
+.titem:first-child{border-left:0;padding-left:0}
+.titem .ic{width:48px;height:48px;border-radius:12px;background:rgba(234,88,12,.18);color:#FB923C;display:grid;place-items:center;flex:none}
+.titem .ic svg{width:23px;height:23px}
+.titem b{display:block;font-family:var(--display);font-size:22px;line-height:1.1;letter-spacing:-.01em}
+.titem span{display:block;font-size:13px;color:#B6C0CF;margin-top:3px;line-height:1.4}
+.titem .stars{color:var(--star);letter-spacing:1px;font-size:13px}
+
+.sec{padding:96px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:44px}
+.kicker{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--amber2);margin-bottom:12px}
+.sec h2{font-size:clamp(34px,3.8vw,50px)}
+.sec-head p{max-width:440px;color:var(--muted);margin:0}
+
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.scard{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.scard:hover{transform:translateY(-3px);box-shadow:0 24px 40px -28px rgba(17,24,39,.45)}
+.scard .img{aspect-ratio:16/10;overflow:hidden}
+.scard .img img{width:100%;height:100%;object-fit:cover}
+.scard .body{padding:22px 22px 24px}
+.scard .ic{width:44px;height:44px;border-radius:11px;background:var(--amberSoft);color:var(--amber2);display:grid;place-items:center;margin-bottom:14px}
+.scard .ic svg{width:22px;height:22px}
+.scard.photo .ic{margin-top:-46px;position:relative;background:var(--amber);color:#fff;box-shadow:0 8px 18px -8px rgba(234,88,12,.8)}
+.scard h3{font-size:21px;margin-bottom:6px}
+.scard p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.55}
+.more{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
+.more span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:14px;font-weight:700;color:#334155}
+
+/* fixed price + MOT */
+.pricing{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.price-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch}
+.fixed{background:var(--char);color:#fff;border-radius:22px;padding:44px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.fixed::after{content:"";position:absolute;right:-80px;bottom:-80px;width:260px;height:260px;border-radius:50%;border:36px solid rgba(234,88,12,.25)}
+.fixed .kicker{color:#FB923C}
+.fixed h2{font-size:clamp(32px,3.4vw,46px)}
+.fixed p{color:#CBD5E1;font-size:17px;max-width:460px;margin:18px 0 26px;position:relative}
+.fixed .btn{align-self:flex-start;position:relative}
+.mot{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--bg);display:grid;grid-template-rows:auto 1fr}
+.mot .img{height:190px;overflow:hidden}
+.mot .img img{width:100%;height:100%;object-fit:cover}
+.mot .body{padding:28px 32px 30px}
+.mot h3{font-size:26px;margin-bottom:14px}
+.mot-rows{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mot-row{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.mot-row small{display:block;font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.mot-row b{font-family:var(--display);font-size:34px;letter-spacing:-.02em}
+.mot .valid{font-size:13px;color:var(--muted);margin:14px 0 0}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.about-photos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.about-photos img{border-radius:16px;width:100%;aspect-ratio:3/4;object-fit:cover}
+.about-photos img:first-child{margin-top:36px}
+.about p{color:#475569;font-size:16.5px}
+.ticks{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
+.ticks li{display:flex;gap:12px;align-items:flex-start}
+.ticks svg{width:20px;height:20px;color:var(--amber);flex:none;margin-top:4px}
+.notice{margin-top:24px;display:flex;gap:12px;background:var(--amberSoft);border:1px solid #FBD3BC;border-radius:12px;padding:14px 16px;font-size:14.5px;color:#7C2D12}
+.notice svg{width:20px;height:20px;flex:none;margin-top:3px}
+
+/* areas/contact */
+.contact{background:var(--char);color:#fff}
+.contact .kicker{color:#FB923C}
+.contact-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:36px;align-items:start}
+.cside{display:grid;gap:14px}
+.cline{display:flex;gap:16px;align-items:center;background:var(--char2);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:18px 20px;text-decoration:none;color:#fff}
+.cline .ic{width:48px;height:48px;border-radius:12px;background:var(--amber);color:#fff;display:grid;place-items:center;flex:none}
+.cline .ic svg{width:22px;height:22px}
+.cline small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#9CA3AF;font-weight:800}
+.cline b{font-size:18px}
+.form{background:#fff;color:var(--ink);border-radius:20px;padding:32px}
+.form h3{font-size:28px;margin-bottom:6px}
+.form .note{font-size:13.5px;color:var(--muted);margin:0 0 20px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form label{display:block;font-size:13.5px;font-weight:700;margin:0 0 6px;color:#334155}
+.form input,.form textarea,.form select{width:100%;font:inherit;font-size:15px;padding:12px 14px;border:1px solid #CBD5E1;border-radius:10px;background:#fff;color:var(--ink);margin-bottom:14px}
+.form input:focus,.form textarea:focus,.form select:focus{outline:3px solid rgba(234,88,12,.22);border-color:var(--amber)}
+.form textarea{min-height:110px;resize:vertical}
+.form button{width:100%;border:0}
+.form-msg{display:none;margin-top:14px;padding:12px 14px;border-radius:10px;background:#FFF7ED;border:1px solid #FDBA74;color:#7C2D12;font-size:14px}
+.form-msg.show{display:block}
+
+footer{background:#0B0F17;color:#AEB6C4;padding:56px 0 30px;font-size:14.5px}
+.fgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:36px;padding-bottom:32px;border-bottom:1px solid rgba(255,255,255,.08)}
+footer h3{color:#fff;font-size:19px;margin-bottom:12px}
+footer a{color:#E5E7EB;text-decoration:none}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.disclaimer{margin-top:26px;border:1px solid rgba(234,88,12,.6);background:rgba(234,88,12,.08);border-radius:12px;padding:18px 20px;color:#E5E7EB;line-height:1.6;font-size:13.5px}
+.disclaimer strong{color:#fff;letter-spacing:.03em}
+.fbottom{margin-top:18px;font-size:12.5px;color:#7C879A;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.callbar{display:none}
+
+@media (max-width:1024px){
+  .trust .wrap{grid-template-columns:1fr 1fr}
+  .titem:nth-child(3){border-left:0;padding-left:0}
+  .titem:nth-child(n+3){border-top:1px solid rgba(255,255,255,.1)}
+  .svc-grid{grid-template-columns:repeat(2,1fr)}
+  .hero .wrap{gap:36px}
+  .rating-float{left:-10px}
+}
+@media (max-width:860px){
+  .nav,.hdr .call{display:none}
+  .menu-btn{display:inline-flex}
+  .hero::before{display:none}
+  .hero .wrap{grid-template-columns:1fr;padding:48px 0 56px;gap:40px}
+  .hero-visual .frame{aspect-ratio:4/3}
+  .price-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
+  .sec-head{display:grid;grid-template-columns:1fr;gap:14px}
+  .fgrid{grid-template-columns:1fr}
+  .about-photos img:first-child{margin-top:0}
+}
+@media (max-width:600px){
+  .wrap{width:calc(100% - 32px)}
+  .hdr .wrap{height:66px;gap:12px}
+  .brand .mark{width:38px;height:38px;border-radius:10px}
+  .brand .name{font-size:20px}
+  .brand .sub{font-size:12px}
+  .concept{font-size:12px}
+  .hero h1{font-size:42px}
+  .hero p.lead{font-size:16.5px}
+  .hero-cta .btn{width:100%}
+  .rating-float{left:12px;bottom:-22px;padding:12px 14px}
+  .rating-float .big{font-size:30px}
+  .mot-float{right:12px;top:12px}
+  .hero-visual{margin-bottom:26px}
+  .trust .wrap{grid-template-columns:1fr}
+  .titem,.titem:first-child,.titem:nth-child(3){border-left:0;padding:16px 0;border-top:1px solid rgba(255,255,255,.1)}
+  .titem:first-child{border-top:0}
+  .sec{padding:68px 0}
+  .svc-grid{grid-template-columns:1fr}
+  .frow,.mot-rows{grid-template-columns:1fr}
+  .form,.fixed{padding:24px}
+  .mot .body{padding:22px}
+  body{padding-bottom:86px}
+  .callbar{display:grid;grid-template-columns:1.25fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(255,255,255,.97);padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);box-shadow:0 -8px 24px -16px rgba(0,0,0,.3)}
+  .callbar .btn{padding:13px 10px;font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="concept"><div class="wrap"><span class="tag">Concept</span><span><b>UNOFFICIAL WEBSITE CONCEPT / DEMONSTRATION CREATED BY VANPAGE</b> — Not affiliated with or endorsed by API Motors Ltd</span></div></div>
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="API Motors Ltd, back to top">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#EA580C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L4 16.8 7.2 20l5.3-5.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span>
+      <span><span class="name">API Motors Ltd</span><span class="sub">Independent VAG Specialist · Colchester</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#mot">MOT &amp; pricing</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-dark call" href="tel:+441206430074"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>01206 430074</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <nav class="mnav" id="mobile-nav" aria-label="Mobile">
+    <a href="#services">Services</a>
+    <a href="#mot">MOT &amp; pricing</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <a href="tel:+441206430074">Call 01206 430074</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow"><i></i>Colchester, Essex</div>
+      <h1>Independent <em>VAG specialist</em> in Colchester</h1>
+      <p class="lead">Servicing, diagnostics, MOT testing and mechanical repairs for Audi, Volkswagen, SEAT and Škoda, from the workshop at Unit 5 Challenge Way.</p>
+      <div class="hero-cta">
+        <a class="btn btn-amber" href="tel:+441206430074"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call 01206 430074</a>
+        <a class="btn btn-outline" href="mailto:info@apimotorsltd.co.uk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email API Motors</a>
+      </div>
+      <div class="makes"><small>Specialists in</small><span>Audi</span><span>Volkswagen</span><span>SEAT</span><span>Škoda</span></div>
+    </div>
+    <div class="hero-visual">
+      <div class="frame"><img src="./assets/vp002-hero.jpg" srcset="./assets/vp002-hero-sm.jpg 760w, ./assets/vp002-hero.jpg 1280w" sizes="(max-width:860px) 100vw, 50vw" width="1280" height="720" alt="Illustrative photo of a silver hatchback in a bright, clean car service bay" fetchpriority="high"></div>
+      <div class="mot-float"><b>MOT from £45</b><small>Class 4 · Class 7 £53</small></div>
+      <div class="rating-float"><div class="big">4.9★</div><div><div class="stars" aria-hidden="true">★★★★★</div><small>from 294 Google Maps reviews</small></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="trust" aria-label="Trust signals">
+  <div class="wrap">
+    <div class="titem"><div class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7.2.7-5.4 4.9 1.6 7.1L12 17.6 5.6 21.3l1.6-7.1L1.8 9.3 9 8.6z"/></svg></div><div><div class="stars" aria-hidden="true">★★★★★</div><b>4.9★ from 294 Google Maps reviews</b></div></div>
+    <div class="titem"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></div><div><b>Fixed prices</b><span>Agreed up front</span></div></div>
+    <div class="titem"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><b>Colchester</b><span>&amp; North Essex</span></div></div>
+    <div class="titem"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.4 8.3 8 9 4.6-.7 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div><div><b>Active UK Ltd</b><span>Incorporated 2015 · Co. no. 09891724</span></div></div>
+  </div>
+</div>
+
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="kicker">Services</div><h2>Servicing, diagnostics<br>&amp; repairs</h2></div>
+      <p>Services listed here are taken from what API Motors publishes. MOT testing is available for Class 4 and Class 7 vehicles of all makes.</p>
+    </div>
+    <div class="svc-grid">
+      <article class="scard photo"><div class="img"><img src="./assets/vp002-service.jpg" srcset="./assets/vp002-service-sm.jpg 760w, ./assets/vp002-service.jpg 960w" sizes="(max-width:600px) 100vw, (max-width:1024px) 50vw, 33vw" width="960" height="720" alt="Illustrative photo of a torque wrench and oil filter beside a car engine" loading="lazy"></div><div class="body"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L4 16.8 7.2 20l5.3-5.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></div><h3>Servicing &amp; mechanical repairs</h3><p>Routine servicing and mechanical repairs for VAG vehicles.</p></div></article>
+      <article class="scard photo"><div class="img"><img src="./assets/vp002-mot.jpg" srcset="./assets/vp002-mot-sm.jpg 760w, ./assets/vp002-mot.jpg 960w" sizes="(max-width:600px) 100vw, (max-width:1024px) 50vw, 33vw" width="960" height="720" alt="Illustrative photo of a car on a workshop test lane with inspection equipment" loading="lazy"></div><div class="body"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 12 3 3 5-6"/></svg></div><h3>MOT testing</h3><p>Class 4 and Class 7 MOT tests for all makes.</p></div></article>
+      <article class="scard photo"><div class="img"><img src="./assets/vp002-hero.jpg" srcset="./assets/vp002-hero-sm.jpg 760w, ./assets/vp002-hero.jpg 1280w" sizes="(max-width:600px) 100vw, (max-width:1024px) 50vw, 33vw" width="1280" height="720" alt="Illustrative photo of a clean, bright workshop bay" loading="lazy" style="object-position:40% 50%"></div><div class="body"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="m7 10 2 2 3-4"/></svg></div><h3>Diagnostics</h3><p>Diagnostics using manufacturer factory ODIS equipment.</p></div></article>
+      <div class="scard"><div class="body"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></div><h3>Car electronics &amp; coding</h3><p>Vehicle electronics and coding work.</p></div></div>
+      <div class="scard"><div class="body"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-4h6l2 4h4"/><circle cx="12" cy="12" r="9"/></svg></div><h3>DPF, EGR &amp; ECU repairs</h3><p>Repairs to diesel particulate filters, EGR systems and ECUs.</p></div></div>
+      <div class="scard"><div class="body"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/></svg></div><h3>Tyres &amp; air conditioning</h3><p>Tyre services and air conditioning.</p></div></div>
+      <div class="scard"><div class="body"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></div><h3>Gearbox repairs</h3><p>Gearbox repair work.</p></div></div>
+      <div class="scard"><div class="body"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2" y="14" width="4" height="6" rx="1"/><rect x="18" y="14" width="4" height="6" rx="1"/></svg></div><h3>Engine reconditioning</h3><p>Engine reconditioning.</p></div></div>
+      <div class="scard"><div class="body"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div><h3>Pre-purchase health checks</h3><p>Checks before you buy a used car.</p></div></div>
+    </div>
+    <div class="more"><span>Also works on other German makes, including BMW and Mercedes</span></div>
+  </div>
+</section>
+
+<section class="sec pricing" id="mot">
+  <div class="wrap price-grid">
+    <div class="fixed">
+      <div class="kicker">Pricing</div>
+      <h2>Fixed prices,<br>agreed up front</h2>
+      <p>API Motors works to agreed fixed prices, and lets you know before any extra charges.</p>
+      <a class="btn btn-amber" href="tel:+441206430074"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call for a quote</a>
+    </div>
+    <div class="mot">
+      <div class="img"><img src="./assets/vp002-mot.jpg" srcset="./assets/vp002-mot-sm.jpg 760w, ./assets/vp002-mot.jpg 960w" sizes="(max-width:860px) 100vw, 50vw" width="960" height="720" alt="Illustrative photo of a car on a workshop test lane" loading="lazy"></div>
+      <div class="body">
+        <h3>MOT prices</h3>
+        <div class="mot-rows">
+          <div class="mot-row"><small>MOT Class 4</small><b>£45</b></div>
+          <div class="mot-row"><small>MOT Class 7</small><b>£53</b></div>
+        </div>
+        <p class="valid">Prices published by API Motors as valid until 31 December 2026. Please confirm current prices when booking.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="wrap about-grid">
+    <div class="about-photos">
+      <img src="./assets/vp002-service.jpg" srcset="./assets/vp002-service-sm.jpg 760w, ./assets/vp002-service.jpg 960w" sizes="(max-width:860px) 50vw, 25vw" width="960" height="720" alt="Illustrative photo of servicing tools beside an engine bay" loading="lazy">
+      <img src="./assets/vp002-hero.jpg" srcset="./assets/vp002-hero-sm.jpg 760w, ./assets/vp002-hero.jpg 1280w" sizes="(max-width:860px) 50vw, 25vw" width="1280" height="720" alt="Illustrative photo of a bright workshop" loading="lazy">
+    </div>
+    <div>
+      <div class="kicker">About API Motors</div>
+      <h2>An independent VAG specialist in Colchester, Essex</h2>
+      <p>API Motors Ltd is an independent VAG specialist based at Unit 5 Challenge Way, Colchester, working on Audi, Volkswagen, SEAT and Škoda vehicles, as well as other German makes including BMW and Mercedes.</p>
+      <ul class="ticks">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>Diagnostics with manufacturer factory ODIS equipment</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>MOT Class 4 and Class 7 testing for all makes</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>Agreed fixed prices, with notice before any extra charges</li>
+      </ul>
+      <div class="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg><span>Parking: please park only in the designated spaces on Challenge Way.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec contact" id="contact">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="kicker">Contact &amp; find us</div><h2>Get in touch with API Motors</h2></div><p style="color:#B6C0CF">Call or email to book servicing, repairs or an MOT.</p></div>
+    <div class="contact-grid">
+      <div class="cside">
+        <a class="cline" href="tel:+441206430074"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span><small>Call</small><b>01206 430074</b></span></a>
+        <a class="cline" href="tel:+441206576399"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span><small>Alternative number</small><b>01206 576399</b></span></a>
+        <a class="cline" href="mailto:info@apimotorsltd.co.uk"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><small>Email</small><b>info@apimotorsltd.co.uk</b></span></a>
+        <div class="cline"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><small>Address</small><b>Unit 5 Challenge Way, Colchester, Essex, CO1 2LY</b></span></div>
+        <div class="cline"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><small>Opening hours</small><b>Please call to check opening hours</b></span></div>
+      </div>
+      <form class="form" id="demo-form" novalidate>
+        <h3>Enquiry form</h3>
+        <p class="note">Demonstration only — this form does not send anything. Please call or email instead.</p>
+        <div class="frow">
+          <div><label for="n">Name</label><input id="n" name="name" type="text" autocomplete="off"></div>
+          <div><label for="p">Phone</label><input id="p" name="phone" type="tel" autocomplete="off"></div>
+        </div>
+        <label for="r">Vehicle registration</label><input id="r" name="reg" type="text" autocomplete="off">
+        <label for="s">Service needed</label>
+        <select id="s" name="service"><option>Servicing</option><option>MOT</option><option>Diagnostics</option><option>Mechanical repairs</option><option>Pre-purchase health check</option><option>Something else</option></select>
+        <label for="m">Message</label><textarea id="m" name="message"></textarea>
+        <button class="btn btn-amber" type="submit">Send enquiry (demo)</button>
+        <div class="form-msg" id="form-msg" tabindex="-1" role="status">This is a demonstration form on an unofficial concept page, so nothing has been sent. Please contact API Motors directly on 01206 430074 or at info@apimotorsltd.co.uk.</div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><h3>API Motors Ltd</h3><p>Independent VAG specialist<br>Unit 5 Challenge Way, Colchester, Essex, CO1 2LY</p></div>
+      <div><h3>Contact</h3><ul><li><a href="tel:+441206430074">01206 430074</a></li><li><a href="tel:+441206576399">01206 576399</a></li><li><a href="mailto:info@apimotorsltd.co.uk">info@apimotorsltd.co.uk</a></li></ul></div>
+      <div><h3>Company</h3><ul><li>Active UK limited company</li><li>Company no. 09891724</li><li>Incorporated 27 November 2015</li></ul></div>
+    </div>
+    <div class="disclaimer"><strong>UNOFFICIAL WEBSITE CONCEPT / DEMONSTRATION CREATED BY VANPAGE.</strong> This page is an unofficial example created by Vanpage to show how a website for API Motors Ltd could look. Vanpage is not affiliated with, endorsed by or commissioned by API Motors Ltd, and this is not the business's official website. Information is taken from public sources and would be confirmed with the business before any use. The enquiry form is a demonstration only and sends nothing. Photographs are illustrative trade images used for this concept demonstration only and do not show the business's premises, staff or vehicles. Audi, Volkswagen, SEAT, Škoda, BMW and Mercedes are named only to describe the vehicles the business works on; no manufacturer logos are used and no manufacturer affiliation is implied.</div>
+    <div class="fbottom"><span>Concept demonstration · not for publication</span><span>Review summary: 4.9★ from 294 Google Maps reviews</span></div>
+  </div>
+</footer>
+
+<div class="callbar" aria-label="Quick contact">
+  <a class="btn btn-amber" href="tel:+441206430074"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call 01206 430074</a>
+  <a class="btn btn-outline" href="mailto:info@apimotorsltd.co.uk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
+</div>
+
+<script>
+(function(){
+  var b=document.querySelector('.menu-btn'), m=document.getElementById('mobile-nav');
+  if(b&&m){b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});
+    m.addEventListener('click',function(e){if(e.target.closest('a')){m.classList.remove('open');b.setAttribute('aria-expanded','false');}});}
+  var f=document.getElementById('demo-form');
+  if(f){f.addEventListener('submit',function(e){e.preventDefault();var msg=document.getElementById('form-msg');msg.classList.add('show');msg.focus();});}
+})();
+</script>
+</body>
+</html>

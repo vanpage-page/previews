@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Unofficial website concept created by Vanpage for Warne Motors Bury Ltd. Not affiliated with or endorsed by the business.">
+<title>Warne Motors Bury Ltd — Unofficial Website Concept by Vanpage</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B1220'/%3E%3Cpath d='M7 21l4-10h3l4 10h-3l-.8-2.2h-3.4L10 21H7zm4.7-4.6h1.8L12.6 14l-.9 2.4z' fill='%23fff'/%3E%3Crect x='21' y='8' width='4' height='16' fill='%231D63ED'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:'Barlow Condensed';src:url('./assets/fonts/bc600.woff') format('woff');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Barlow Condensed';src:url('./assets/fonts/bc700.woff') format('woff');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Inter';src:url('./assets/fonts/inter.woff') format('woff');font-weight:100 900;font-style:normal;font-display:swap}
+:root{--navy:#0B1220;--navy2:#111B2E;--navy3:#17243B;--blue:#1D63ED;--blue2:#3B82F6;--red:#D92D20;--ink:#0F172A;--muted:#52607A;--line:#E3E8F0;--bg:#F5F7FB;--white:#fff;--star:#F5B301;
+--display:'Barlow Condensed','Arial Narrow',Impact,sans-serif;--body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--body);color:var(--ink);background:var(--white);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1;letter-spacing:.01em;margin:0;text-transform:uppercase}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+section[id],div[id]{scroll-margin-top:96px}
+.skip{position:absolute;left:-999px;top:0;background:#fff;padding:8px 12px;z-index:100}.skip:focus{left:8px}
+
+/* concept bar */
+.concept{background:#05080F;color:#E6EAF2;font-size:13px;line-height:1.45;border-bottom:2px solid var(--red)}
+.concept .wrap{display:flex;gap:10px;align-items:center;justify-content:center;padding:9px 0;text-align:center;flex-wrap:wrap}
+.concept b{color:#fff;letter-spacing:.06em}
+.concept .tag{display:inline-flex;align-items:center;gap:6px;background:var(--red);color:#fff;font-weight:700;font-size:12px;letter-spacing:.12em;padding:3px 8px;border-radius:3px;text-transform:uppercase}
+
+/* header */
+.hdr{position:sticky;top:0;z-index:40;background:rgba(11,18,32,.94);backdrop-filter:saturate(140%) blur(10px);-webkit-backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
+.hdr .wrap{display:flex;align-items:center;gap:24px;height:76px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;margin-right:auto}
+.brand .mark{width:42px;height:42px;border-radius:8px;background:linear-gradient(135deg,#1D63ED,#0B3FB0);display:grid;place-items:center;position:relative;overflow:hidden;flex:none}
+.brand .mark::after{content:"";position:absolute;right:0;top:0;bottom:0;width:5px;background:var(--red)}
+.brand .mark svg{width:24px;height:24px}
+.brand .name{font-family:var(--display);font-size:26px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;line-height:1}
+.brand .sub{display:block;font-family:var(--body);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9FB0CC;margin-top:4px;font-weight:600}
+.nav{display:flex;gap:28px}
+.nav a{color:#D6DEEC;text-decoration:none;font-size:14.5px;font-weight:600;padding:6px 0;border-bottom:2px solid transparent}
+.nav a:hover{color:#fff;border-bottom-color:var(--blue)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:700;text-decoration:none;border-radius:6px;padding:13px 22px;font-size:15px;border:2px solid transparent;transition:transform .15s,background .15s,border-color .15s;white-space:nowrap;cursor:pointer;font-family:var(--body)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn:hover{transform:translateY(-1px)}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-blue:hover{background:#1652CC}
+.btn-ghost{border-color:rgba(255,255,255,.45);color:#fff;background:rgba(255,255,255,.04)}
+.btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.1)}
+.btn-dark{background:var(--navy);color:#fff}
+.btn-outline{border-color:var(--navy);color:var(--navy)}
+.hdr .call{padding:11px 18px}
+.menu-btn{display:none;background:none;border:1px solid rgba(255,255,255,.25);border-radius:6px;width:44px;height:44px;color:#fff;align-items:center;justify-content:center;cursor:pointer}
+.menu-btn svg{width:22px;height:22px}
+.mnav{display:none;background:var(--navy2);border-bottom:1px solid rgba(255,255,255,.08)}
+.mnav.open{display:block}
+.mnav a{display:block;color:#E6EAF2;text-decoration:none;padding:14px 20px;border-top:1px solid rgba(255,255,255,.06);font-weight:600}
+
+/* hero */
+.hero{position:relative;background:var(--navy);color:#fff;overflow:hidden;isolation:isolate}
+.hero-bg{position:absolute;inset:0;z-index:-2}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:55% 50%}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(11,18,32,.96) 0%,rgba(11,18,32,.88) 38%,rgba(11,18,32,.45) 68%,rgba(11,18,32,.25) 100%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;z-index:-1;background:linear-gradient(180deg,rgba(11,18,32,0),rgba(11,18,32,.85))}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center;padding:84px 0 96px;min-height:640px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#BFD0EE;margin-bottom:22px}
+.eyebrow::before{content:"";width:34px;height:3px;background:linear-gradient(90deg,var(--blue) 0 60%,var(--red) 60%)}
+.hero h1{font-size:clamp(52px,6.4vw,92px);letter-spacing:.005em}
+.hero h1 span{display:block;color:#fff}
+.hero h1 em{font-style:normal;color:#6FA0FF}
+.hero p.lead{font-size:18.5px;line-height:1.65;color:#D3DCEC;max-width:560px;margin:22px 0 32px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero-cta .btn{padding:16px 26px;font-size:16px}
+.hero-meta{display:flex;gap:26px;flex-wrap:wrap;margin-top:34px;color:#B9C6DC;font-size:14px}
+.hero-meta div{display:flex;align-items:center;gap:8px}
+.hero-meta svg{width:17px;height:17px;color:#6FA0FF}
+.qcard{background:rgba(255,255,255,.97);color:var(--ink);border-radius:12px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);overflow:hidden;border-top:4px solid var(--blue)}
+.qcard .top{padding:22px 24px 16px;border-bottom:1px solid var(--line)}
+.qcard .lbl{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+.qcard h2{font-size:28px;margin-top:4px;text-transform:none;font-family:var(--display)}
+.qcard ul{list-style:none;margin:0;padding:8px 24px 18px}
+.qcard li{display:flex;gap:14px;padding:12px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.qcard li:last-child{border-bottom:0}
+.qcard li svg{width:19px;height:19px;color:var(--blue);flex:none;margin-top:3px}
+.qcard li b{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.qcard li a{text-decoration:none;font-weight:700;color:var(--ink)}
+.qcard .foot{background:var(--navy);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;color:#fff;gap:10px}
+.qcard .foot .stars{color:var(--star);letter-spacing:2px;font-size:15px}
+.qcard .foot small{display:block;color:#AEBBD3;font-size:12px}
+
+/* trust strip */
+.trust{background:var(--white);border-bottom:1px solid var(--line);position:relative;z-index:2}
+.trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:-44px;background:#fff;border-radius:12px;box-shadow:0 18px 40px -22px rgba(11,18,32,.35);border:1px solid var(--line);overflow:hidden}
+.trust .wrap{margin-bottom:0}
+.titem{display:flex;gap:14px;align-items:center;padding:22px 22px;border-left:1px solid var(--line)}
+.titem:first-child{border-left:0}
+.titem .ic{width:46px;height:46px;border-radius:10px;background:#EAF1FE;color:var(--blue);display:grid;place-items:center;flex:none}
+.titem .ic svg{width:22px;height:22px}
+.titem b{display:block;font-family:var(--display);font-size:24px;line-height:1.05;text-transform:uppercase;letter-spacing:.01em}
+.titem span{display:block;font-size:13px;color:var(--muted);margin-top:3px;line-height:1.35}
+.titem .stars{color:var(--star);font-size:14px;letter-spacing:1px}
+
+/* sections */
+.sec{padding:96px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:44px}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);margin-bottom:12px}
+.kicker::before{content:"";width:28px;height:3px;background:var(--red)}
+.sec h2{font-size:clamp(38px,4.2vw,56px)}
+.sec-head p{max-width:440px;color:var(--muted);margin:0}
+
+/* services */
+.services{background:var(--bg)}
+.svc-feature{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-bottom:22px}
+.fcard{position:relative;border-radius:12px;overflow:hidden;min-height:340px;color:#fff;display:flex;align-items:flex-end;isolation:isolate;box-shadow:0 18px 36px -24px rgba(11,18,32,.6)}
+.fcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .5s}
+.fcard:hover img{transform:scale(1.04)}
+.fcard::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,18,32,.05) 30%,rgba(11,18,32,.92) 100%)}
+.fcard .txt{padding:26px}
+.fcard .num{font-family:var(--display);font-size:15px;letter-spacing:.2em;color:#8FB4FF;font-weight:700}
+.fcard h3{font-size:32px;margin:6px 0 8px}
+.fcard p{margin:0;color:#D8E0EE;font-size:15px;line-height:1.55}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.scard{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 20px;display:flex;gap:16px;align-items:flex-start;transition:border-color .2s,box-shadow .2s}
+.scard:hover{border-color:#B9CBF0;box-shadow:0 10px 24px -18px rgba(29,99,237,.6)}
+.scard .ic{width:42px;height:42px;border-radius:8px;background:var(--navy);color:#fff;display:grid;place-items:center;flex:none}
+.scard .ic svg{width:21px;height:21px}
+.scard h3{font-size:22px;margin-bottom:4px}
+.scard p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.chip{font-size:13.5px;font-weight:600;padding:7px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);color:#33415C}
+
+/* about */
+.about{background:var(--navy);color:#fff}
+.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.about .kicker{color:#8FB4FF}
+.about p{color:#C9D3E6;font-size:16.5px}
+.about .photo{position:relative}
+.about .photo img{border-radius:12px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.about .photo .badge{position:absolute;left:-18px;bottom:-22px;background:#fff;color:var(--navy);border-radius:10px;padding:16px 20px;box-shadow:0 20px 40px -20px rgba(0,0,0,.7);border-left:4px solid var(--red)}
+.about .photo .badge b{font-family:var(--display);font-size:30px;display:block;line-height:1;text-transform:uppercase}
+.about .photo .badge span{font-size:12.5px;color:var(--muted);font-weight:600}
+.ticks{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px}
+.ticks li{display:flex;gap:12px;align-items:flex-start;color:#E3E9F4}
+.ticks svg{width:20px;height:20px;color:#6FA0FF;flex:none;margin-top:3px}
+.hours{margin-top:30px;background:var(--navy2);border:1px solid rgba(255,255,255,.08);border-radius:12px;overflow:hidden}
+.hours h3{font-size:22px;padding:16px 20px;border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:10px}
+.hours h3 svg{width:20px;height:20px;color:#6FA0FF}
+.hours table{width:100%;border-collapse:collapse;font-size:15px}
+.hours td{padding:12px 20px;border-bottom:1px solid rgba(255,255,255,.06);color:#D6DEEC}
+.hours td:last-child{text-align:right;font-weight:700;color:#fff}
+.hours tr:last-child td{border-bottom:0}
+
+/* areas */
+.areas{background:#fff}
+.area-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:stretch}
+.area-card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:36px}
+.area-card h3{font-size:30px;margin-bottom:10px}
+.area-card p{color:var(--muted);margin:0 0 20px}
+.area-pills{display:flex;flex-wrap:wrap;gap:10px}
+.area-pills span{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:600;font-size:14.5px}
+.area-pills svg{width:16px;height:16px;color:var(--blue)}
+.visit{background:var(--navy);color:#fff;border-radius:14px;padding:36px;position:relative;overflow:hidden}
+.visit::before{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:28px solid rgba(29,99,237,.25)}
+.visit h3{font-size:30px;margin-bottom:14px}
+.visit address{font-style:normal;color:#D3DCEC;font-size:16.5px;line-height:1.7}
+.visit .rows{margin-top:18px;display:grid;gap:10px}
+.visit .rows a{display:flex;gap:10px;align-items:center;color:#fff;text-decoration:none;font-weight:600}
+.visit .rows svg{width:18px;height:18px;color:#6FA0FF}
+
+/* contact */
+.contact{background:var(--bg)}
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:36px;align-items:start}
+.cside{display:grid;gap:16px;min-width:0}
+.contact-grid>*{min-width:0}
+.cline span{min-width:0}
+.cline b{overflow-wrap:anywhere}
+.cline{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;text-decoration:none}
+.cline .ic{width:48px;height:48px;border-radius:10px;background:var(--blue);color:#fff;display:grid;place-items:center;flex:none}
+.cline .ic svg{width:22px;height:22px}
+.cline small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.cline b{font-size:19px;color:var(--ink)}
+.cline.plain .ic{background:var(--navy)}
+.form{background:#fff;border:1px solid var(--line);border-radius:14px;padding:32px;box-shadow:0 18px 40px -28px rgba(11,18,32,.4)}
+.form h3{font-size:30px;margin-bottom:6px}
+.form .note{font-size:13.5px;color:var(--muted);margin:0 0 20px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form label{display:block;font-size:13.5px;font-weight:600;margin:0 0 6px;color:#33415C}
+.form input,.form textarea,.form select{width:100%;font:inherit;font-size:15px;padding:12px 14px;border:1px solid #CBD5E1;border-radius:8px;background:#fff;color:var(--ink);margin-bottom:14px}
+.form input:focus,.form textarea:focus,.form select:focus{outline:3px solid rgba(29,99,237,.25);border-color:var(--blue)}
+.form textarea{min-height:110px;resize:vertical}
+.form button{width:100%;border:0}
+.form-msg{display:none;margin-top:14px;padding:12px 14px;border-radius:8px;background:#FFF4E5;border:1px solid #F5C98A;color:#7A4A00;font-size:14px}
+.form-msg.show{display:block}
+
+/* footer */
+footer{background:#05080F;color:#AEBBD3;padding:56px 0 30px;font-size:14.5px}
+.fgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:36px;padding-bottom:32px;border-bottom:1px solid rgba(255,255,255,.08)}
+footer h3{color:#fff;font-size:22px;margin-bottom:12px}
+footer a{color:#D6DEEC;text-decoration:none}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.disclaimer{margin-top:26px;border:1px solid rgba(217,45,32,.55);background:rgba(217,45,32,.08);border-radius:10px;padding:18px 20px;color:#E6EAF2;line-height:1.6;font-size:13.5px}
+.disclaimer strong{color:#fff;letter-spacing:.04em}
+.fbottom{margin-top:18px;font-size:12.5px;color:#7F8DA8;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* mobile call bar */
+.callbar{display:none}
+
+@media (max-width:1024px){
+  .hero .wrap{grid-template-columns:1fr .8fr;gap:32px}
+  .trust .wrap{grid-template-columns:repeat(2,1fr)}
+  .titem:nth-child(3){border-left:0;border-top:1px solid var(--line)}
+  .titem:nth-child(4){border-top:1px solid var(--line)}
+  .svc-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:860px){
+  .nav,.hdr .call{display:none}
+  .menu-btn{display:inline-flex}
+  .hero .wrap{grid-template-columns:1fr;padding:56px 0 64px;min-height:0;gap:32px}
+  .hero::before{background:linear-gradient(180deg,rgba(11,18,32,.82) 0%,rgba(11,18,32,.9) 60%,rgba(11,18,32,.96) 100%)}
+  .hero-bg img{object-position:62% 50%}
+  .about-grid,.area-grid,.contact-grid,.sec-head{grid-template-columns:1fr;display:grid}
+  .sec-head{gap:14px}
+  .svc-feature{grid-template-columns:1fr}
+  .fcard{min-height:280px}
+  .fgrid{grid-template-columns:1fr}
+  .about .photo .badge{left:14px;bottom:-20px}
+}
+@media (max-width:600px){
+  .wrap{width:calc(100% - 32px)}
+  .hdr .wrap{height:66px;gap:12px}
+  .brand .mark{width:38px;height:38px}
+  .brand .name{font-size:22px}
+  .brand .sub{font-size:12px}
+  .concept{font-size:12px}
+  .hero h1{font-size:52px}
+  .hero p.lead{font-size:16.5px}
+  .hero-cta .btn{width:100%}
+  .trust .wrap{grid-template-columns:1fr;margin-top:-28px}
+  .titem{border-left:0;border-top:1px solid var(--line);padding:16px 18px}
+  .titem:first-child{border-top:0}
+  .sec{padding:68px 0}
+  .svc-grid{grid-template-columns:1fr}
+  .frow{grid-template-columns:1fr}
+  .form{padding:22px}
+  .area-card,.visit{padding:26px}
+  body{padding-bottom:86px}
+  .callbar{display:grid;grid-template-columns:1.25fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(5,8,15,.96);backdrop-filter:blur(8px);padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.1)}
+  .callbar .btn{padding:13px 10px;font-size:15px}
+  .callbar .btn-ghost{border-color:rgba(255,255,255,.35)}
+}
+
+@media (max-width:860px){
+  .hero::before{background:linear-gradient(180deg,rgba(11,18,32,.62) 0%,rgba(11,18,32,.74) 55%,rgba(11,18,32,.9) 100%)}
+  .hero-bg img{object-position:58% 40%}
+}
+@media (max-width:600px){
+  .hero .wrap{padding:40px 0 44px;gap:28px}
+  .hero h1{font-size:50px}
+  .hero p.lead{margin:18px 0 24px}
+  .hero-meta{margin-top:24px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="concept"><div class="wrap"><span class="tag">Concept</span><span><b>UNOFFICIAL WEBSITE CONCEPT / DEMONSTRATION CREATED BY VANPAGE</b> — Not affiliated with or endorsed by Warne Motors Bury Ltd</span></div></div>
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Warne Motors Bury Ltd, back to top">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L4 16.8 7.2 20l5.3-5.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span>
+      <span><span class="name">Warne Motors Bury</span><span class="sub">Independent BMW &amp; MINI Specialist</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#areas">Find us</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-blue call" href="tel:+441284754921"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>01284 754921</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <nav class="mnav" id="mobile-nav" aria-label="Mobile">
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#areas">Find us</a>
+    <a href="#contact">Contact</a>
+    <a href="tel:+441284754921">Call 01284 754921</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="hero-bg"><img src="./assets/vp001-hero.jpg" srcset="./assets/vp001-hero-sm.jpg 760w, ./assets/vp001-hero.jpg 1280w" sizes="100vw" width="1280" height="720" alt="Illustrative photo of a dark blue saloon car raised on a two-post lift in a tidy workshop" fetchpriority="high"></div>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Bury St Edmunds, Suffolk</div>
+      <h1><span>Independent</span><span><em>BMW &amp; MINI</em></span><span>Specialist Garage</span></h1>
+      <p class="lead">Servicing, repairs, diagnostics and MOT by arrangement for BMW and MINI owners across Bury St Edmunds and the surrounding areas.</p>
+      <div class="hero-cta">
+        <a class="btn btn-blue" href="tel:+441284754921"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call 01284 754921</a>
+        <a class="btn btn-ghost" href="mailto:service@warnemotorsbury.co.uk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email the workshop</a>
+      </div>
+      <div class="hero-meta">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Mon–Fri 8:30am–5:30pm</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Southgate Green, Sicklesmere Road</div>
+      </div>
+    </div>
+    <aside class="qcard" aria-label="Quick information">
+      <div class="top"><div class="lbl">Quick info</div><h2>Plan your visit</h2></div>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><div><b>Phone</b><a href="tel:+441284754921">01284 754921</a></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><div><b>Email</b><a href="mailto:service@warnemotorsbury.co.uk">service@<wbr>warnemotorsbury.co.uk</a></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><div><b>Address</b>Southgate Green, 3 Sicklesmere Road, Bury St Edmunds, IP33 2BN</div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Opening hours</b>Mon–Fri 8:30am–5:30pm<br>1st Saturday of the month 8:30am–12:30pm</div></li>
+      </ul>
+      <div class="foot"><div><div class="stars" aria-hidden="true">★★★★★</div><small>4.71★ across 113 public customer reviews (Yably)</small></div></div>
+    </aside>
+  </div>
+</section>
+
+<div class="trust" aria-label="Trust signals">
+  <div class="wrap">
+    <div class="titem"><div class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7.2.7-5.4 4.9 1.6 7.1L12 17.6 5.6 21.3l1.6-7.1L1.8 9.3 9 8.6z"/></svg></div><div><b>4.71★</b><span>Across 113 public customer reviews (Yably)</span></div></div>
+    <div class="titem"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg></div><div><b>Independent</b><span>BMW &amp; MINI specialist</span></div></div>
+    <div class="titem"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><b>Bury St Edmunds</b><span>&amp; surrounding areas</span></div></div>
+    <div class="titem"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.4 8.3 8 9 4.6-.7 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div><div><b>Active UK Ltd</b><span>Incorporated 2009 · Co. no. 06947842</span></div></div>
+  </div>
+</div>
+
+<section class="sec services" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="kicker">Our services</div><h2>Servicing, repairs<br>&amp; diagnostics</h2></div>
+      <p>From routine maintenance to diagnostics and bodywork, everything listed here comes from the services Warne Motors publishes.</p>
+    </div>
+    <div class="svc-feature">
+      <article class="fcard"><img src="./assets/vp001-diagnostics.jpg" srcset="./assets/vp001-diagnostics-sm.jpg 760w, ./assets/vp001-diagnostics.jpg 960w" sizes="(max-width:860px) 100vw, 33vw" width="960" height="720" alt="Illustrative photo of a mechanic using a diagnostic tablet beside an open engine bay" loading="lazy"><div class="txt"><div class="num">01</div><h3>Diagnostics</h3><p>Engine management diagnostics and programming, using modern diagnostic technology.</p></div></article>
+      <article class="fcard"><img src="./assets/vp001-brakes.jpg" srcset="./assets/vp001-brakes-sm.jpg 760w, ./assets/vp001-brakes.jpg 960w" sizes="(max-width:860px) 100vw, 33vw" width="960" height="720" alt="Illustrative photo of a ventilated brake disc and caliper on a car raised on a lift" loading="lazy"><div class="txt"><div class="num">02</div><h3>Servicing &amp; repairs</h3><p>Servicing, routine maintenance and repairs, with while-you-wait servicing by appointment.</p></div></article>
+      <article class="fcard"><img src="./assets/vp001-hero.jpg" srcset="./assets/vp001-hero-sm.jpg 760w, ./assets/vp001-hero.jpg 1280w" sizes="(max-width:860px) 100vw, 33vw" width="1280" height="720" alt="Illustrative photo of a car on a lift in a clean workshop" loading="lazy" style="object-position:60% 50%"><div class="txt"><div class="num">03</div><h3>MOT by arrangement</h3><p>MOT testing arranged for you, plus an MOT reminder service.</p></div></article>
+    </div>
+    <div class="svc-grid">
+      <div class="scard"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/></svg></div><div><h3>Tyres</h3><p>Tyre services for your car.</p></div></div>
+      <div class="scard"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M4 6l16 12M20 6 4 18"/><path d="m9 4 3 3 3-3M9 20l3-3 3 3"/></svg></div><div><h3>Air conditioning</h3><p>Air conditioning service.</p></div></div>
+      <div class="scard"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13h18l-2-6H5z"/><path d="M5 13v4h14v-4"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg></div><div><h3>Accident repair &amp; bodywork</h3><p>Accident repairs and bodywork.</p></div></div>
+      <div class="scard"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></div><div><h3>Car sales</h3><p>Cars for sale. Call to ask about current stock.</p></div></div>
+      <div class="scard"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></div><div><h3>MOT reminders</h3><p>An MOT reminder service so you don't miss the date.</p></div></div>
+      <div class="scard"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><h3>While-you-wait servicing</h3><p>Available by appointment.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec about" id="about">
+  <div class="wrap about-grid">
+    <div class="photo">
+      <img src="./assets/vp001-diagnostics.jpg" srcset="./assets/vp001-diagnostics-sm.jpg 760w, ./assets/vp001-diagnostics.jpg 960w" sizes="(max-width:860px) 100vw, 50vw" width="960" height="720" alt="Illustrative photo of diagnostic work on a car engine" loading="lazy">
+      <div class="badge"><b>2009</b><span>Limited company incorporated</span></div>
+    </div>
+    <div>
+      <div class="kicker">About the workshop</div>
+      <h2>A specialist workshop<br>in Bury St Edmunds</h2>
+      <p>Warne Motors Bury Ltd is an independent BMW and MINI specialist based at Southgate Green on Sicklesmere Road, Bury St Edmunds.</p>
+      <ul class="ticks">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>Modern workshop with programming and diagnostic technology</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>Viewing window into the workshop</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>Waiting area with soft seating, TV, children's play area and desks</li>
+      </ul>
+      <div class="hours">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Opening hours</h3>
+        <table>
+          <tr><td>Monday – Friday</td><td>8:30am – 5:30pm</td></tr>
+          <tr><td>First Saturday of each month</td><td>8:30am – 12:30pm</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec areas" id="areas">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="kicker">Find us</div><h2>Bury St Edmunds<br>&amp; surrounding areas</h2></div></div>
+    <div class="area-grid">
+      <div class="area-card">
+        <h3>Areas covered</h3>
+        <p>Warne Motors serves customers in Bury St Edmunds and the surrounding areas.</p>
+        <div class="area-pills">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Bury St Edmunds</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Surrounding areas</span>
+        </div>
+      </div>
+      <div class="visit">
+        <h3>Workshop address</h3>
+        <address>Warne Motors Bury Ltd<br>Southgate Green, 3 Sicklesmere Road<br>Bury St Edmunds, Suffolk<br>IP33 2BN</address>
+        <div class="rows">
+          <a href="tel:+441284754921"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>01284 754921</a>
+          <a href="mailto:service@warnemotorsbury.co.uk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>service@<wbr>warnemotorsbury.co.uk</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec contact" id="contact">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="kicker">Contact</div><h2>Book your car in</h2></div><p>Call or email the workshop directly to arrange servicing, repairs or an MOT.</p></div>
+    <div class="contact-grid">
+      <div class="cside">
+        <a class="cline" href="tel:+441284754921"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span><small>Call</small><b>01284 754921</b></span></a>
+        <a class="cline" href="mailto:service@warnemotorsbury.co.uk"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><small>Email</small><b>service@<wbr>warnemotorsbury.co.uk</b></span></a>
+        <div class="cline plain"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><small>Visit</small><b>Southgate Green, 3 Sicklesmere Road, Bury St Edmunds, IP33 2BN</b></span></div>
+        <div class="cline plain"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><small>Hours</small><b>Mon–Fri 8:30am–5:30pm · 1st Saturday monthly 8:30am–12:30pm</b></span></div>
+      </div>
+      <form class="form" id="demo-form" novalidate>
+        <h3>Enquiry form</h3>
+        <p class="note">Demonstration only — this form does not send anything. Please call or email instead.</p>
+        <div class="frow">
+          <div><label for="n">Name</label><input id="n" name="name" type="text" autocomplete="off"></div>
+          <div><label for="p">Phone</label><input id="p" name="phone" type="tel" autocomplete="off"></div>
+        </div>
+        <label for="r">Vehicle registration</label><input id="r" name="reg" type="text" autocomplete="off">
+        <label for="s">Service needed</label>
+        <select id="s" name="service"><option>Servicing &amp; repairs</option><option>Diagnostics</option><option>MOT by arrangement</option><option>Tyres</option><option>Air conditioning</option><option>Accident repair / bodywork</option><option>Something else</option></select>
+        <label for="m">Message</label><textarea id="m" name="message"></textarea>
+        <button class="btn btn-blue" type="submit">Send enquiry (demo)</button>
+        <div class="form-msg" id="form-msg" tabindex="-1" role="status">This is a demonstration form on an unofficial concept page, so nothing has been sent. Please contact Warne Motors directly on 01284 754921 or at service@warnemotorsbury.co.uk.</div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><h3>Warne Motors Bury Ltd</h3><p>Independent BMW &amp; MINI specialist<br>Southgate Green, 3 Sicklesmere Road, Bury St Edmunds, Suffolk, IP33 2BN</p></div>
+      <div><h3>Contact</h3><ul><li><a href="tel:+441284754921">01284 754921</a></li><li><a href="mailto:service@warnemotorsbury.co.uk">service@<wbr>warnemotorsbury.co.uk</a></li></ul></div>
+      <div><h3>Company</h3><ul><li>Active UK limited company</li><li>Company no. 06947842</li><li>Incorporated 30 June 2009</li></ul></div>
+    </div>
+    <div class="disclaimer"><strong>UNOFFICIAL WEBSITE CONCEPT / DEMONSTRATION CREATED BY VANPAGE.</strong> This page is an unofficial example created by Vanpage to show how a website for Warne Motors Bury Ltd could look. Vanpage is not affiliated with, endorsed by or commissioned by Warne Motors Bury Ltd, and this is not the business's official website. Information is taken from public sources and would be confirmed with the business before any use. The enquiry form is a demonstration only and sends nothing. Photographs are illustrative trade images used for this concept demonstration only and do not show the business's premises, staff or vehicles. BMW and MINI are named only to describe the vehicles the business works on; no manufacturer logos are used and no manufacturer affiliation is implied.</div>
+    <div class="fbottom"><span>Concept demonstration · not for publication</span><span>Review summary: 4.71★ across 113 public customer reviews (Yably)</span></div>
+  </div>
+</footer>
+
+<div class="callbar" aria-label="Quick contact">
+  <a class="btn btn-blue" href="tel:+441284754921"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call 01284 754921</a>
+  <a class="btn btn-ghost" href="mailto:service@warnemotorsbury.co.uk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
+</div>
+
+<script>
+(function(){
+  var b=document.querySelector('.menu-btn'), m=document.getElementById('mobile-nav');
+  if(b&&m){b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});
+    m.addEventListener('click',function(e){if(e.target.closest('a')){m.classList.remove('open');b.setAttribute('aria-expanded','false');}});}
+  var f=document.getElementById('demo-form');
+  if(f){f.addEventListener('submit',function(e){e.preventDefault();var msg=document.getElementById('form-msg');msg.classList.add('show');msg.focus();});}
+})();
+</script>
+</body>
+</html>

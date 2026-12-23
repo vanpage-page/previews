@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Unofficial website concept created by Vanpage for S &amp; G Gas Services Ltd. Not affiliated with or endorsed by the business.">
+<title>S &amp; G Gas Services Ltd — Unofficial Website Concept by Vanpage</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23102336'/%3E%3Cpath d='M16 5c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.2 2-4.2.2 1.6 1 2.4 2 2.7-.6-3 .2-5.6 1-8.5z' fill='%23E0763F'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:'Sora';src:url('./assets/fonts/sora.woff') format('woff');font-weight:100 800;font-style:normal;font-display:swap}
+@font-face{font-family:'Figtree';src:url('./assets/fonts/figtree.woff') format('woff');font-weight:300 900;font-style:normal;font-display:swap}
+:root{--navy:#102336;--navy2:#18324A;--navy3:#0B1A28;--sand:#F4F1EA;--sand2:#EAE5DA;--terra:#D95D24;--terra2:#B84A17;--terraSoft:#FBE8DC;--ink:#142433;--muted:#5A6875;--line:#E3DED3;--white:#fff;--star:#F2A93B;
+--display:'Sora',system-ui,sans-serif;--body:'Figtree',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--body);color:var(--ink);background:var(--white);font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.12;letter-spacing:-.025em;margin:0}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+section[id]{scroll-margin-top:96px}
+.skip{position:absolute;left:-999px;top:0;background:#fff;padding:8px 12px;z-index:100}.skip:focus{left:8px}
+
+.concept{background:#07121C;color:#E4E9EE;font-size:13px;line-height:1.45;border-bottom:2px solid var(--terra)}
+.concept .wrap{display:flex;gap:10px;align-items:center;justify-content:center;padding:9px 0;text-align:center;flex-wrap:wrap}
+.concept b{color:#fff;letter-spacing:.05em}
+.concept .tag{background:var(--terra);color:#fff;font-weight:800;font-size:12px;letter-spacing:.12em;padding:3px 8px;border-radius:3px;text-transform:uppercase}
+
+.hdr{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #ECE8DF}
+.hdr .wrap{display:flex;align-items:center;gap:24px;height:78px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.brand .mark{width:44px;height:44px;border-radius:14px;background:var(--navy);display:grid;place-items:center;flex:none}
+.brand .mark svg{width:24px;height:24px}
+.brand .name{font-family:var(--display);font-size:21px;font-weight:700;line-height:1;color:var(--navy);letter-spacing:-.02em}
+.brand .sub{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--terra2);margin-top:5px;font-weight:700}
+.nav{display:flex;gap:28px}
+.nav a{text-decoration:none;font-size:15px;font-weight:700;color:#2C3B49;padding:6px 0;border-bottom:2px solid transparent}
+.nav a:hover{color:var(--terra2);border-bottom-color:var(--terra)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:800;text-decoration:none;border-radius:12px;padding:13px 22px;font-size:15px;border:2px solid transparent;transition:transform .15s,background .15s,border-color .15s;white-space:nowrap;cursor:pointer;font-family:var(--body)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn:hover{transform:translateY(-1px)}
+.btn-terra{background:var(--terra);color:#fff;box-shadow:0 12px 26px -14px rgba(217,93,36,.9)}
+.btn-terra:hover{background:var(--terra2)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-outline{border-color:#D6D0C3;color:var(--navy);background:#fff}
+.btn-outline:hover{border-color:var(--navy)}
+.btn-ghost{border-color:rgba(255,255,255,.5);color:#fff;background:rgba(255,255,255,.08)}
+.hdr .call{padding:11px 18px}
+.menu-btn{display:none;background:#fff;border:1px solid #D6D0C3;border-radius:12px;width:44px;height:44px;color:var(--navy);align-items:center;justify-content:center;cursor:pointer}
+.menu-btn svg{width:22px;height:22px}
+.mnav{display:none;background:#fff;border-bottom:1px solid #ECE8DF}
+.mnav.open{display:block}
+.mnav a{display:block;text-decoration:none;padding:14px 20px;border-top:1px solid #ECE8DF;font-weight:700}
+
+/* layered hero */
+.hero{background:var(--sand);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center;padding:72px 0 110px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);color:var(--navy);font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:7px 13px;border-radius:999px;margin-bottom:22px}
+.eyebrow svg{width:15px;height:15px;color:var(--terra)}
+.hero h1{font-size:clamp(40px,4.8vw,64px);color:var(--navy)}
+.hero h1 em{font-style:normal;color:var(--terra)}
+.hero p.lead{font-size:18.5px;color:#4B5966;max-width:520px;margin:22px 0 30px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero-cta .btn{padding:16px 24px;font-size:16px}
+.hero-points{display:flex;gap:22px;flex-wrap:wrap;margin-top:30px;font-size:14.5px;font-weight:600;color:#3B4A58}
+.hero-points div{display:flex;align-items:center;gap:8px}
+.hero-points svg{width:18px;height:18px;color:var(--terra)}
+.stage{position:relative;padding:0 0 40px 40px}
+.stage .main{border-radius:28px;overflow:hidden;aspect-ratio:4/3.3;box-shadow:0 40px 70px -34px rgba(16,35,54,.55)}
+.stage .main img{width:100%;height:100%;object-fit:cover}
+.stage .inset{position:absolute;left:0;bottom:0;width:42%;border-radius:20px;overflow:hidden;border:6px solid var(--sand);box-shadow:0 24px 44px -22px rgba(16,35,54,.6);aspect-ratio:1/1}
+.stage .inset img{width:100%;height:100%;object-fit:cover}
+.stage .rate{position:absolute;right:-10px;top:26px;background:#fff;border-radius:18px;padding:16px 20px;box-shadow:0 24px 50px -22px rgba(16,35,54,.55);display:flex;gap:14px;align-items:center}
+.stage .rate .big{font-family:var(--display);font-weight:700;font-size:36px;line-height:1;color:var(--navy);letter-spacing:-.03em}
+.stage .rate .stars{color:var(--star);letter-spacing:1px;font-size:14px}
+.stage .rate small{display:block;font-size:12.5px;color:var(--muted);font-weight:600;max-width:170px;line-height:1.35}
+
+/* trust */
+.trust{background:var(--navy);color:#fff}
+.trust .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.titem{display:flex;gap:14px;align-items:center;padding:26px 22px;border-left:1px solid rgba(255,255,255,.1)}
+.titem:first-child{border-left:0;padding-left:0}
+.titem .ic{width:48px;height:48px;border-radius:14px;background:rgba(217,93,36,.2);color:#F0955F;display:grid;place-items:center;flex:none}
+.titem .ic svg{width:22px;height:22px}
+.titem b{display:block;font-family:var(--display);font-size:20px;line-height:1.15}
+.titem span{display:block;font-size:13px;color:#B7C3CE;margin-top:3px;line-height:1.4}
+
+.sec{padding:96px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:44px}
+.kicker{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--terra2);margin-bottom:12px}
+.sec h2{font-size:clamp(32px,3.6vw,48px);color:var(--navy)}
+.sec-head p{max-width:440px;color:var(--muted);margin:0}
+
+/* services visual grid */
+.services{background:var(--sand)}
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(0,auto);gap:18px}
+.stile{background:#fff;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;border:1px solid #ECE7DC;transition:transform .2s,box-shadow .2s}
+.stile:hover{transform:translateY(-3px);box-shadow:0 24px 40px -28px rgba(16,35,54,.45)}
+.stile .img{aspect-ratio:16/10;overflow:hidden}
+.stile .img img{width:100%;height:100%;object-fit:cover}
+.stile .body{padding:20px 22px 24px;flex:1}
+.stile h3{font-size:19px;margin-bottom:6px;color:var(--navy)}
+.stile p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.55}
+.stile .ic{width:46px;height:46px;border-radius:13px;background:var(--terraSoft);color:var(--terra2);display:grid;place-items:center;margin-bottom:14px}
+.stile .ic svg{width:22px;height:22px}
+.stile.plain .body{padding-top:24px}
+.stile.wide{grid-column:span 2}
+.stile.wide .img{aspect-ratio:16/8}
+.stile.dark{background:var(--navy);border-color:var(--navy);color:#fff}
+.stile.dark h3{color:#fff}
+.stile.dark p{color:#C3CED8}
+.stile.dark .ic{background:rgba(217,93,36,.22);color:#F0955F}
+
+/* about + coverage/hours panel */
+.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:start}
+.about p{color:#4B5966;font-size:16.5px}
+.ticks{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
+.ticks li{display:flex;gap:12px;align-items:flex-start}
+.ticks svg{width:20px;height:20px;color:var(--terra);flex:none;margin-top:4px}
+.panel{background:var(--navy);color:#fff;border-radius:24px;overflow:hidden}
+.panel .cov{padding:30px 32px;position:relative;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.1)}
+.panel .cov::after{content:"";position:absolute;right:-50px;top:-50px;width:200px;height:200px;border-radius:50%;border:1px dashed rgba(240,149,95,.5);box-shadow:0 0 0 28px rgba(240,149,95,.06),0 0 0 56px rgba(240,149,95,.04)}
+.panel .kicker{color:#F0955F}
+.panel h3{font-size:26px;position:relative}
+.panel .cov p{color:#C3CED8;margin:10px 0 0;position:relative;max-width:380px}
+.panel .hrs{padding:26px 32px 30px}
+.panel .hrs h4{font-family:var(--display);font-size:18px;margin:0 0 12px;display:flex;align-items:center;gap:10px}
+.panel .hrs h4 svg{width:19px;height:19px;color:#F0955F}
+.panel table{width:100%;border-collapse:collapse;font-size:15px}
+.panel td{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08);color:#D5DDE4}
+.panel td:last-child{text-align:right;font-weight:700;color:#fff}
+.panel tr:last-child td{border-bottom:0}
+.panel .ooh{margin-top:14px;font-size:13.5px;color:#B7C3CE;background:rgba(255,255,255,.05);border-radius:10px;padding:10px 12px}
+
+/* contact */
+.contact{background:var(--sand)}
+.cgrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:32px;align-items:start}
+.cside{display:grid;gap:14px}
+.cline{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid #ECE7DC;border-radius:16px;padding:18px 20px;text-decoration:none}
+.cline .ic{width:48px;height:48px;border-radius:14px;background:var(--terra);color:#fff;display:grid;place-items:center;flex:none}
+.cline .ic.n{background:var(--navy)}
+.cline .ic svg{width:21px;height:21px}
+.cline small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.cline b{font-size:18.5px;color:var(--ink)}
+.form{background:#fff;border:1px solid #ECE7DC;border-radius:22px;padding:32px}
+.form h3{font-size:26px;margin-bottom:6px;color:var(--navy)}
+.form .note{font-size:13.5px;color:var(--muted);margin:0 0 20px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form label{display:block;font-size:13.5px;font-weight:700;margin:0 0 6px;color:#2C3B49}
+.form input,.form textarea,.form select{width:100%;font:inherit;font-size:15px;padding:12px 14px;border:1px solid #D6D0C3;border-radius:10px;background:#fff;color:var(--ink);margin-bottom:14px}
+.form input:focus,.form textarea:focus,.form select:focus{outline:3px solid rgba(217,93,36,.22);border-color:var(--terra)}
+.form textarea{min-height:110px;resize:vertical}
+.form button{width:100%;border:0}
+.form-msg{display:none;margin-top:14px;padding:12px 14px;border-radius:10px;background:#FFF7ED;border:1px solid #F3BE9C;color:#7C3410;font-size:14px}
+.form-msg.show{display:block}
+
+footer{background:var(--navy3);color:#AEBAC5;padding:56px 0 30px;font-size:14.5px}
+.fgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:36px;padding-bottom:32px;border-bottom:1px solid rgba(255,255,255,.08)}
+footer h3{color:#fff;font-size:19px;margin-bottom:12px}
+footer a{color:#E4E9EE;text-decoration:none}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.disclaimer{margin-top:26px;border:1px solid rgba(217,93,36,.6);background:rgba(217,93,36,.09);border-radius:12px;padding:18px 20px;color:#E4E9EE;line-height:1.6;font-size:13.5px}
+.disclaimer strong{color:#fff;letter-spacing:.03em}
+.fbottom{margin-top:18px;font-size:12.5px;color:#7B8996;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.callbar{display:none}
+
+@media (max-width:1024px){
+  .trust .wrap{grid-template-columns:1fr 1fr}
+  .titem:nth-child(3){border-left:0;padding-left:0}
+  .titem:nth-child(n+3){border-top:1px solid rgba(255,255,255,.1)}
+  .sgrid{grid-template-columns:repeat(2,1fr)}
+  .hero .wrap{gap:36px}
+}
+@media (max-width:860px){
+  .nav,.hdr .call{display:none}
+  .menu-btn{display:inline-flex}
+  .hero .wrap{grid-template-columns:1fr;padding:48px 0 72px;gap:44px}
+  .about-grid,.cgrid{grid-template-columns:1fr}
+  .sec-head{display:grid;grid-template-columns:1fr;gap:14px}
+  .fgrid{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .wrap{width:calc(100% - 32px)}
+  .hdr .wrap{height:66px;gap:12px}
+  .brand .mark{width:38px;height:38px;border-radius:11px}
+  .brand .name{font-size:18px}
+  .brand .sub{font-size:12px}
+  .concept{font-size:12px}
+  .hero h1{font-size:38px}
+  .hero p.lead{font-size:16.5px}
+  .hero-cta .btn{width:100%}
+  .stage{padding:0 0 34px 22px}
+  .stage .rate{right:8px;top:auto;bottom:-6px;padding:12px 14px}
+  .stage .rate .big{font-size:28px}
+  .stage .inset{width:38%}
+  .trust .wrap{grid-template-columns:1fr}
+  .titem,.titem:first-child,.titem:nth-child(3){border-left:0;padding:16px 0;border-top:1px solid rgba(255,255,255,.1)}
+  .titem:first-child{border-top:0}
+  .sec{padding:68px 0}
+  .sgrid{grid-template-columns:1fr}
+  .stile.wide{grid-column:auto}
+  .frow{grid-template-columns:1fr}
+  .form,.panel .cov,.panel .hrs{padding:24px}
+  body{padding-bottom:86px}
+  .callbar{display:grid;grid-template-columns:1.25fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(255,255,255,.97);padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #ECE8DF;box-shadow:0 -8px 24px -16px rgba(0,0,0,.3)}
+  .callbar .btn{padding:13px 10px;font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="concept"><div class="wrap"><span class="tag">Concept</span><span><b>UNOFFICIAL WEBSITE CONCEPT / DEMONSTRATION CREATED BY VANPAGE</b> — Not affiliated with or endorsed by S &amp; G Gas Services Ltd</span></div></div>
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="S &amp; G Gas Services Ltd, back to top">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#F0955F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c.8 3.4 4.5 4.8 4.5 9a4.5 4.5 0 0 1-9 0c0-1.8.8-3 1.8-4 .2 1.4.9 2.2 1.8 2.5-.5-2.7.2-5 .9-7.5z"/></svg></span>
+      <span><span class="name">S &amp; G Gas Services</span><span class="sub">Gas · Heating · Plumbing · Lowestoft</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#about">About &amp; hours</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-terra call" href="tel:+441502572090"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>01502 572090</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <nav class="mnav" id="mobile-nav" aria-label="Mobile">
+    <a href="#services">Services</a>
+    <a href="#about">About &amp; hours</a>
+    <a href="#contact">Contact</a>
+    <a href="tel:+441502572090">Call 01502 572090</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Lowestoft, Suffolk</div>
+      <h1>Family-run <em>gas, heating &amp; plumbing</em> in Lowestoft</h1>
+      <p class="lead">Boiler replacement, servicing and repairs, central heating and bathrooms from S &amp; G Gas Services, a family business managed by brothers Simon and Gavin Fennell.</p>
+      <div class="hero-cta">
+        <a class="btn btn-terra" href="tel:+441502572090"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call 01502 572090</a>
+        <a class="btn btn-outline" href="mailto:info@sg-gasservices.co.uk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email S &amp; G</a>
+      </div>
+      <div class="hero-points">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>Within approx. 20 miles of Lowestoft</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>Annual service reminders</div>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="main"><img src="./assets/vp005-hero.jpg" srcset="./assets/vp005-hero-sm.jpg 760w, ./assets/vp005-hero.jpg 1280w" sizes="(max-width:860px) 100vw, 50vw" width="1280" height="720" alt="Illustrative photo of a warm living room with a radiator beneath a sunlit window" fetchpriority="high"></div>
+      <div class="inset"><img src="./assets/vp005-boiler.jpg" srcset="./assets/vp005-boiler-sm.jpg 760w, ./assets/vp005-boiler.jpg 960w" sizes="(max-width:860px) 40vw, 22vw" width="960" height="720" alt="Illustrative photo of a white wall-mounted boiler with copper pipes and a room thermostat"></div>
+      <div class="rate"><div class="big">4.9★</div><div><div class="stars" aria-hidden="true">★★★★★</div><small>across 185 public customer reviews (Yably)</small></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="trust" aria-label="Trust signals">
+  <div class="wrap">
+    <div class="titem"><div class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7.2.7-5.4 4.9 1.6 7.1L12 17.6 5.6 21.3l1.6-7.1L1.8 9.3 9 8.6z"/></svg></div><div><b>4.9★</b><span>Across 185 public customer reviews (Yably)</span></div></div>
+    <div class="titem"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg></div><div><b>Family-run</b><span>Managed by Simon &amp; Gavin Fennell</span></div></div>
+    <div class="titem"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><b>Lowestoft</b><span>Approx. 20-mile radius</span></div></div>
+    <div class="titem"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.4 8.3 8 9 4.6-.7 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div><div><b>Active UK Ltd</b><span>Incorporated 2011 · Co. no. 07736586</span></div></div>
+  </div>
+</div>
+
+<section class="sec services" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="kicker">Services</div><h2>Boilers, heating, plumbing<br>&amp; bathrooms</h2></div>
+      <p>Services listed here are taken from what S &amp; G Gas Services publishes on its website.</p>
+    </div>
+    <div class="sgrid">
+      <article class="stile wide"><div class="img"><img src="./assets/vp005-boiler.jpg" srcset="./assets/vp005-boiler-sm.jpg 760w, ./assets/vp005-boiler.jpg 960w" sizes="(max-width:600px) 100vw, 50vw" width="960" height="720" alt="Illustrative photo of a white wall-mounted boiler with neat copper pipes" loading="lazy"></div><div class="body"><h3>Boiler replacement &amp; new installations</h3><p>High-efficiency Baxi boilers: combi, sealed system or open vented, for gas or LPG.</p></div></article>
+      <article class="stile wide"><div class="img"><img src="./assets/vp005-heating.jpg" srcset="./assets/vp005-heating-sm.jpg 760w, ./assets/vp005-heating.jpg 960w" sizes="(max-width:600px) 100vw, 50vw" width="960" height="720" alt="Illustrative photo of a neat copper heating manifold with valves and a pressure gauge" loading="lazy"></div><div class="body"><h3>Central heating design &amp; installation</h3><p>Design and installation of domestic central heating systems.</p></div></article>
+      <article class="stile plain"><div class="body"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L4 16.8 7.2 20l5.3-5.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></div><h3>Boiler servicing &amp; repairs</h3><p>Servicing and repairs for most makes of gas and LPG boilers.</p></div></article>
+      <article class="stile plain"><div class="body"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></div><h3>Annual service reminders</h3><p>A reminder system so your annual service isn't forgotten.</p></div></article>
+      <article class="stile plain"><div class="body"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.5 4.2 6 7 6 10.2A6 6 0 0 1 6 13.2C6 10 8.5 7.2 12 3z"/></svg></div><h3>Plumbing &amp; heating repairs</h3><p>Repairs to plumbing and heating systems.</p></div></article>
+      <article class="stile plain"><div class="body"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="5"/><path d="M12 21v1M9 8h6"/></svg></div><h3>Unvented cylinders</h3><p>Unvented hot water cylinders.</p></div></article>
+      <article class="stile wide"><div class="img"><img src="./assets/vp005-hero.jpg" srcset="./assets/vp005-hero-sm.jpg 760w, ./assets/vp005-hero.jpg 1280w" sizes="(max-width:600px) 100vw, 50vw" width="1280" height="720" alt="Illustrative photo of a radiator in a bright living room" loading="lazy" style="object-position:80% 60%"></div><div class="body"><h3>Central heating systems</h3><p>Keeping homes in and around Lowestoft warm with central heating designed and installed by S &amp; G.</p></div></article>
+      <article class="stile dark"><div class="body"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16v3a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M7 12V6a2 2 0 0 1 4 0"/></svg></div><h3>Bathrooms &amp; shower rooms</h3><p>Bathroom and shower room work.</p></div></article>
+      <article class="stile dark"><div class="body"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Landlord certification</h3><p>Landlord gas certification.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="wrap about-grid">
+    <div>
+      <div class="kicker">About S &amp; G</div>
+      <h2>A family business in Lowestoft</h2>
+      <p>S &amp; G Gas Services Ltd is a family-run gas, heating and plumbing business based in Lowestoft. It is managed by brothers Simon and Gavin Fennell, carrying on the family business started by their father, Frank Fennell.</p>
+      <ul class="ticks">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>Covering a radius of approximately 20 miles from the Lowestoft office</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>Boiler replacement with high-efficiency Baxi boilers</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>Annual service reminder system</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <div class="cov">
+        <div class="kicker">Coverage</div>
+        <h3>Lowestoft &amp; approx. 20 miles around</h3>
+        <p>S &amp; G covers a radius of approximately 20 miles from its office in Lowestoft.</p>
+      </div>
+      <div class="hrs">
+        <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Opening hours</h4>
+        <table>
+          <tr><td>Monday – Friday</td><td>08:30–12:00 &amp; 15:00–17:00</td></tr>
+          <tr><td>Saturday</td><td>09:30–12:00</td></tr>
+          <tr><td>Sunday</td><td>Closed</td></tr>
+        </table>
+        <div class="ooh">Out-of-hours answer service: calls are returned the next working day.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec contact" id="contact">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="kicker">Contact</div><h2>Get in touch with S &amp; G</h2></div><p>Call or email to arrange boiler, heating or plumbing work.</p></div>
+    <div class="cgrid">
+      <div class="cside">
+        <a class="cline" href="tel:+441502572090"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span><small>Call</small><b>01502 572090</b></span></a>
+        <a class="cline" href="mailto:info@sg-gasservices.co.uk"><span class="ic n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><small>Email</small><b>info@sg-gasservices.co.uk</b></span></a>
+        <div class="cline"><span class="ic n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><small>Address</small><b>Unit 14 Colville Road Works, Lowestoft, NR33 9QS</b></span></div>
+        <div class="cline"><span class="ic n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><small>Hours</small><b>Mon–Fri 08:30–12:00 &amp; 15:00–17:00 · Sat 09:30–12:00</b></span></div>
+      </div>
+      <form class="form" id="demo-form" novalidate>
+        <h3>Enquiry form</h3>
+        <p class="note">Demonstration only — this form does not send anything. Please call or email instead.</p>
+        <div class="frow">
+          <div><label for="n">Name</label><input id="n" name="name" type="text" autocomplete="off"></div>
+          <div><label for="p">Phone</label><input id="p" name="phone" type="tel" autocomplete="off"></div>
+        </div>
+        <label for="pc">Postcode</label><input id="pc" name="postcode" type="text" autocomplete="off">
+        <label for="s">Service needed</label>
+        <select id="s" name="service"><option>Boiler replacement</option><option>Boiler servicing or repair</option><option>Central heating</option><option>Plumbing</option><option>Bathroom</option><option>Landlord certification</option><option>Something else</option></select>
+        <label for="m">Message</label><textarea id="m" name="message"></textarea>
+        <button class="btn btn-terra" type="submit">Send enquiry (demo)</button>
+        <div class="form-msg" id="form-msg" tabindex="-1" role="status">This is a demonstration form on an unofficial concept page, so nothing has been sent. Please contact S &amp; G Gas Services directly on 01502 572090 or at info@sg-gasservices.co.uk.</div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><h3>S &amp; G Gas Services Ltd</h3><p>Family-run gas, heating &amp; plumbing<br>Unit 14 Colville Road Works, Lowestoft, NR33 9QS</p></div>
+      <div><h3>Contact</h3><ul><li><a href="tel:+441502572090">01502 572090</a></li><li><a href="mailto:info@sg-gasservices.co.uk">info@sg-gasservices.co.uk</a></li></ul></div>
+      <div><h3>Company</h3><ul><li>Active UK limited company</li><li>Company no. 07736586</li><li>Incorporated 11 August 2011</li></ul></div>
+    </div>
+    <div class="disclaimer"><strong>UNOFFICIAL WEBSITE CONCEPT / DEMONSTRATION CREATED BY VANPAGE.</strong> This page is an unofficial example created by Vanpage to show how a website for S &amp; G Gas Services Ltd could look. Vanpage is not affiliated with, endorsed by or commissioned by S &amp; G Gas Services Ltd, and this is not the business's official website. Information is taken from public sources and would be confirmed with the business before any use. The enquiry form is a demonstration only and sends nothing. Photographs are illustrative trade and home images used for this concept demonstration only and do not show the business's work, premises or staff. Baxi is named only to describe the boilers the business installs; no manufacturer logo is used and no manufacturer affiliation is implied.</div>
+    <div class="fbottom"><span>Concept demonstration · not for publication</span><span>Review summary: 4.9★ across 185 public customer reviews (Yably)</span></div>
+  </div>
+</footer>
+
+<div class="callbar" aria-label="Quick contact">
+  <a class="btn btn-terra" href="tel:+441502572090"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call 01502 572090</a>
+  <a class="btn btn-outline" href="mailto:info@sg-gasservices.co.uk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
+</div>
+
+<script>
+(function(){
+  var b=document.querySelector('.menu-btn'), m=document.getElementById('mobile-nav');
+  if(b&&m){b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});
+    m.addEventListener('click',function(e){if(e.target.closest('a')){m.classList.remove('open');b.setAttribute('aria-expanded','false');}});}
+  var f=document.getElementById('demo-form');
+  if(f){f.addEventListener('submit',function(e){e.preventDefault();var msg=document.getElementById('form-msg');msg.classList.add('show');msg.focus();});}
+})();
+</script>
+</body>
+</html>

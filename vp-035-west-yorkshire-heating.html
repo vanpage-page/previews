@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Unofficial website concept created by Vanpage for West Yorkshire Heating &amp; Plumbing Services Limited. Not affiliated with or endorsed by the business.">
+<title>West Yorkshire Heating &amp; Plumbing Services Limited — Unofficial Website Concept by Vanpage</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231E293B'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23C2592A'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:'Fraunces';src:url('./assets/fonts/fraunces.woff') format('woff');font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Figtree';src:url('./assets/fonts/figtree.woff') format('woff');font-weight:300 900;font-style:normal;font-display:swap}
+:root{--slate:#1E293B;--slate2:#283548;--stone:#F6F3EC;--stone2:#EDE7DA;--copper:#C2592A;--copper2:#A3471F;--copper3:#E08A5E;--ink:#1E293B;--muted:#5F6470;--page:#F6F3EC;
+--display:'Fraunces',Georgia,'Times New Roman',serif;--body:'Figtree',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--display-weight:600;
+--hdr-bg:rgba(246,243,236,.96);--hdr-fg:#1E293B;--hdr-line:#E2DACA;--hdr-muted:#6B665C;--hdr-nav:#3A4353;--mark-bg:#C2592A;--mark-fg:#fff;
+--btn-bg:#C2592A;--btn-fg:#fff;--btn-bg-hover:#A3471F;--btn-radius:999px;--hero-bg:#F6F3EC;--accent:#C2592A;
+--ic-bg:#F3E2D6;--ic-fg:#A3471F;--ic-radius:50%;--kicker:#A3471F;--kicker-line:#C2592A;--card-radius:18px;--fcard-shade:rgba(30,41,59,.94);--fcard-num:#F0B08C;
+--card-bg:#fff;--card-line:#E4DCCB;--scard-ic-bg:#1E293B;--scard-ic-fg:#F0B08C;--tick:#C2592A;--cline-ic-bg:#1E293B;--cline-ic-fg:#F0B08C;--focus:rgba(194,89,42,.25);
+--footer-bg:#17202E;--footer-fg:#CBD0D8;--footer-muted:#8B93A1;--disc-line:rgba(194,89,42,.65);--disc-bg:rgba(194,89,42,.12);--callbar-bg:rgba(23,32,46,.97);--concept-line:#C2592A}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--body);color:var(--ink);background:var(--page);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.08;color:inherit}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+section[id],main[id]{scroll-margin-top:92px}
+.skip{position:absolute;left:-999px;top:0;background:#fff;color:#000;padding:8px 12px;z-index:100}.skip:focus{left:8px}
+svg.i{width:20px;height:20px;flex:none}
+
+/* concept bar */
+.concept{background:var(--concept-bg,#07090C);color:#E8ECF2;font-size:13px;line-height:1.45;border-bottom:3px solid var(--concept-line,#E5484D);position:relative;z-index:45}
+.concept .wrap{display:flex;gap:10px;align-items:center;justify-content:center;padding:9px 0;text-align:center;flex-wrap:wrap}
+.concept b{color:#fff;letter-spacing:.06em}
+.concept .tag{display:inline-flex;align-items:center;background:var(--concept-line,#E5484D);color:#fff;font-weight:800;font-size:12px;letter-spacing:.12em;padding:3px 8px;border-radius:3px;text-transform:uppercase}
+
+/* header */
+.hdr{position:sticky;top:0;z-index:40;background:var(--hdr-bg);color:var(--hdr-fg);border-bottom:1px solid var(--hdr-line);backdrop-filter:saturate(140%) blur(10px);-webkit-backdrop-filter:saturate(140%) blur(10px)}
+.hdr .wrap{display:flex;align-items:center;gap:24px;height:78px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto;min-width:0}
+.brand .mark{width:44px;height:44px;display:grid;place-items:center;flex:none;background:var(--mark-bg);color:var(--mark-fg)}
+.brand .mark svg{width:24px;height:24px}
+.brand .name{font-family:var(--display);font-size:24px;font-weight:var(--display-weight,700);line-height:1;display:block}
+.brand .sub{display:block;font-family:var(--body);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--hdr-muted);margin-top:5px;font-weight:600}
+.nav{display:flex;gap:26px}
+.nav a{color:var(--hdr-nav);text-decoration:none;font-size:15px;font-weight:600;padding:6px 0;border-bottom:2px solid transparent}
+.nav a:hover{color:var(--hdr-fg);border-bottom-color:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:700;text-decoration:none;border-radius:var(--btn-radius,8px);padding:13px 22px;font-size:15px;border:2px solid transparent;transition:transform .15s,background .15s,border-color .15s;white-space:nowrap;cursor:pointer;font-family:var(--body);line-height:1.2}
+.btn svg{width:18px;height:18px;flex:none}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--btn-bg);color:var(--btn-fg)}
+.btn-primary:hover{background:var(--btn-bg-hover)}
+.btn-ghost{border-color:rgba(255,255,255,.5);color:#fff;background:rgba(255,255,255,.06)}
+.btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.14)}
+.btn-outline{border-color:var(--ink);color:var(--ink)}
+.hdr .call{padding:11px 18px}
+.menu-btn{display:none;background:none;border:1px solid var(--hdr-line);border-radius:8px;width:44px;height:44px;color:var(--hdr-fg);align-items:center;justify-content:center;cursor:pointer}
+.menu-btn svg{width:22px;height:22px}
+.mnav{display:none;background:var(--hdr-bg);border-bottom:1px solid var(--hdr-line)}
+.mnav.open{display:block}
+.mnav a{display:block;color:var(--hdr-fg);text-decoration:none;padding:14px 24px;border-top:1px solid var(--hdr-line);font-weight:600}
+
+/* hero base */
+.hero{position:relative;color:#fff;overflow:hidden;isolation:isolate;background:var(--hero-bg)}
+.hero-bg{position:absolute;inset:0;z-index:-2}
+.hero-bg img{width:100%;height:100%;object-fit:cover}
+.hero h1{font-weight:var(--display-weight,700)}
+.hero p.lead{font-size:18.5px;line-height:1.65;max-width:580px;margin:22px 0 32px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero-cta .btn{padding:16px 26px;font-size:16px}
+.hero-meta{display:flex;gap:24px;flex-wrap:wrap;margin-top:32px;font-size:14.5px}
+.hero-meta div{display:flex;align-items:center;gap:8px}
+.hero-meta svg{width:17px;height:17px}
+
+/* trust strip */
+.trust .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.titem{display:flex;gap:14px;align-items:center;padding:22px}
+.titem .ic{width:46px;height:46px;display:grid;place-items:center;flex:none;background:var(--ic-bg);color:var(--ic-fg);border-radius:var(--ic-radius,10px)}
+.titem .ic svg{width:22px;height:22px}
+.titem b{display:block;font-family:var(--display);font-size:23px;line-height:1.1;font-weight:var(--display-weight,700)}
+.titem span{display:block;font-size:13px;color:var(--muted);margin-top:3px;line-height:1.35}
+
+/* sections */
+.sec{padding:96px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:44px}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--kicker);margin-bottom:12px}
+.kicker::before{content:"";width:28px;height:3px;background:var(--kicker-line)}
+.sec h2{font-size:clamp(34px,4vw,52px);font-weight:var(--display-weight,700)}
+.sec-head p{max-width:440px;color:var(--muted);margin:0}
+
+/* services */
+.svc-feature{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-bottom:22px}
+.fcard{position:relative;overflow:hidden;min-height:360px;color:#fff;display:flex;align-items:flex-end;isolation:isolate;border-radius:var(--card-radius,14px)}
+.fcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .5s}
+.fcard:hover img{transform:scale(1.04)}
+.fcard::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.02) 25%,var(--fcard-shade) 100%)}
+.fcard .txt{padding:26px}
+.fcard .num{font-family:var(--display);font-size:14px;letter-spacing:.2em;color:var(--fcard-num);font-weight:700}
+.fcard h3{font-size:28px;margin:6px 0 8px;font-weight:var(--display-weight,700)}
+.fcard p{margin:0;color:#E3E8EF;font-size:15px;line-height:1.55}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.scard{background:var(--card-bg);border:1px solid var(--card-line);border-radius:var(--card-radius,12px);padding:20px;display:flex;gap:16px;align-items:flex-start}
+.scard .ic{width:42px;height:42px;display:grid;place-items:center;flex:none;background:var(--scard-ic-bg);color:var(--scard-ic-fg);border-radius:var(--ic-radius,8px)}
+.scard .ic svg{width:21px;height:21px}
+.scard h3{font-size:20px;margin-bottom:4px;font-weight:var(--display-weight,700);color:var(--ink)}
+.scard p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.5}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.about p{font-size:16.5px}
+.about .photo{position:relative}
+.about .photo img{aspect-ratio:4/3;object-fit:cover;width:100%;border-radius:var(--card-radius,14px)}
+.about .photo .badge{position:absolute;left:-18px;bottom:-22px;padding:16px 20px;box-shadow:0 20px 40px -20px rgba(0,0,0,.5)}
+.about .photo .badge b{font-family:var(--display);font-size:30px;display:block;line-height:1;font-weight:var(--display-weight,700)}
+.about .photo .badge span{font-size:12.5px;font-weight:600}
+.ticks{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
+.ticks li{display:flex;gap:12px;align-items:flex-start}
+.ticks svg{width:20px;height:20px;flex:none;margin-top:4px;color:var(--tick)}
+.hours{margin-top:28px;overflow:hidden;border-radius:var(--card-radius,12px)}
+.hours h3{font-size:20px;padding:15px 20px;display:flex;align-items:center;gap:10px;font-weight:var(--display-weight,700)}
+.hours h3 svg{width:20px;height:20px}
+.hours table{width:100%;border-collapse:collapse;font-size:15px}
+.hours td{padding:11px 20px}
+.hours td:last-child{text-align:right;font-weight:700}
+.hours .note{padding:10px 20px 14px;font-size:13px;margin:0}
+
+/* areas */
+.area-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:32px;align-items:stretch}
+.area-card,.visit{border-radius:var(--card-radius,14px);padding:36px}
+.area-card h3,.visit h3{font-size:28px;margin-bottom:10px;font-weight:var(--display-weight,700)}
+.area-card p{margin:0 0 20px}
+.area-pills{display:flex;flex-wrap:wrap;gap:10px}
+.area-pills span{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:8px 16px;font-weight:600;font-size:14.5px}
+.area-pills svg{width:16px;height:16px}
+.visit{position:relative;overflow:hidden}
+.visit address{font-style:normal;font-size:16.5px;line-height:1.7}
+.visit .rows{margin-top:18px;display:grid;gap:10px}
+.visit .rows a{display:flex;gap:10px;align-items:center;text-decoration:none;font-weight:600;overflow-wrap:anywhere}
+.visit .rows svg{width:18px;height:18px}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:36px;align-items:start}
+.cside{display:grid;gap:14px;min-width:0}
+.contact-grid>*{min-width:0}
+.cline{display:flex;gap:16px;align-items:center;border-radius:var(--card-radius,12px);padding:16px 20px;text-decoration:none;background:var(--card-bg);border:1px solid var(--card-line);color:var(--ink)}
+.cline span{min-width:0}
+.cline .ic{width:48px;height:48px;display:grid;place-items:center;flex:none;background:var(--cline-ic-bg);color:var(--cline-ic-fg);border-radius:var(--ic-radius,10px)}
+.cline .ic svg{width:22px;height:22px}
+.cline small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.cline b{font-size:18.5px;overflow-wrap:anywhere;display:block;line-height:1.35}
+a.cline:hover{border-color:var(--accent)}
+.form{border-radius:var(--card-radius,14px);padding:32px;background:var(--card-bg);border:1px solid var(--card-line);color:var(--ink)}
+.form h3{font-size:28px;margin-bottom:6px;font-weight:var(--display-weight,700)}
+.form .note{font-size:13.5px;color:var(--muted);margin:0 0 20px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form label{display:block;font-size:13.5px;font-weight:600;margin:0 0 6px}
+.form input,.form textarea,.form select{width:100%;font:inherit;font-size:15px;padding:12px 14px;border:1px solid #C3CBD6;border-radius:8px;background:#fff;color:#111;margin-bottom:14px}
+.form input:focus,.form textarea:focus,.form select:focus{outline:3px solid var(--focus);border-color:var(--accent)}
+.form textarea{min-height:110px;resize:vertical}
+.form button{width:100%;border:0}
+.form-msg{display:none;margin-top:14px;padding:12px 14px;border-radius:8px;background:#FFF6E5;border:1px solid #F0C27A;color:#6B4200;font-size:14px}
+.form-msg.show{display:block}
+
+/* footer */
+footer{background:var(--footer-bg);color:var(--footer-fg);padding:56px 0 30px;font-size:14.5px}
+.fgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:36px;padding-bottom:32px;border-bottom:1px solid rgba(255,255,255,.1)}
+footer h3{color:#fff;font-size:21px;margin-bottom:12px;font-weight:var(--display-weight,700)}
+footer a{color:#E1E7F0;text-decoration:none}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.disclaimer{margin-top:26px;border:1px solid var(--disc-line);background:var(--disc-bg);border-radius:10px;padding:18px 20px;color:#EDF0F5;line-height:1.6;font-size:13.5px}
+.disclaimer strong{color:#fff;letter-spacing:.04em}
+.fbottom{margin-top:18px;font-size:12.5px;color:var(--footer-muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+.callbar{display:none}
+
+@media (max-width:1024px){
+  .trust .wrap{grid-template-columns:repeat(2,1fr)}
+  .svc-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:900px){
+  .nav,.hdr .call{display:none}
+  .menu-btn{display:inline-flex}
+  .about-grid,.area-grid,.contact-grid{grid-template-columns:1fr}
+  .sec-head{flex-direction:column;align-items:flex-start;gap:14px}
+  .svc-feature{grid-template-columns:1fr}
+  .fcard{min-height:290px}
+  .fgrid{grid-template-columns:1fr}
+  .about .photo .badge{left:14px;bottom:-20px}
+  .about .photo{margin-bottom:24px}
+}
+@media (max-width:600px){
+  .wrap{width:calc(100% - 32px)}
+  .hdr .wrap{height:66px;gap:12px}
+  .brand .mark{width:38px;height:38px}
+  .brand .name{font-size:20px}
+  .concept{font-size:12px}
+  .hero p.lead{font-size:16.5px;margin:18px 0 24px}
+  .hero-cta .btn{width:100%}
+  .trust .wrap{grid-template-columns:1fr}
+  .titem{padding:15px 18px}
+  .sec{padding:66px 0}
+  .svc-grid{grid-template-columns:1fr}
+  .frow{grid-template-columns:1fr}
+  .form{padding:22px}
+  .area-card,.visit{padding:26px}
+  body{padding-bottom:88px}
+  .callbar{display:grid;grid-template-columns:1.25fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--callbar-bg);backdrop-filter:blur(8px);padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.12)}
+  .callbar .btn{padding:13px 10px;font-size:15px}
+  .callbar .btn-ghost{border-color:rgba(255,255,255,.4)}
+  .hours td{padding:10px 14px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+
+.brand .mark{border-radius:50%}
+.menu-btn{border-color:#CFC5B2}
+.sec h2{letter-spacing:-.015em}
+.hero{background:var(--stone);color:var(--slate)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:72px 0 80px}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:12.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--copper2);margin-bottom:22px}
+.eyebrow::before{content:"";width:34px;height:2px;background:var(--copper)}
+.hero h1{font-size:clamp(42px,5vw,68px);line-height:1.04;letter-spacing:-.02em}
+.hero h1 em{font-style:italic;color:var(--copper);font-weight:500}
+.hero p.lead{color:#47505F}
+.hero-meta{color:#4B5565}.hero-meta svg{color:var(--copper)}
+.hero .btn-ghost{border-color:var(--slate);color:var(--slate);background:transparent}
+.hero .btn-ghost:hover{background:var(--slate);color:#fff}
+.hero .visual{position:relative;padding:0 0 26px 26px}
+.hero .visual::before{content:"";position:absolute;left:0;bottom:0;width:72%;height:72%;border:2px solid var(--copper);border-radius:220px 220px 18px 18px;z-index:0}
+.hero .visual .arch{position:relative;z-index:1;border-radius:240px 240px 18px 18px;overflow:hidden;aspect-ratio:4/4.6;box-shadow:0 40px 70px -36px rgba(30,41,59,.6)}
+.hero .visual .arch img{width:100%;height:100%;object-fit:cover}
+.hero .visual .rate{position:absolute;z-index:2;right:-10px;bottom:0;background:var(--slate);color:#fff;border-radius:16px;padding:16px 20px;box-shadow:0 24px 44px -22px rgba(0,0,0,.55)}
+.hero .visual .rate b{font-family:var(--display);font-size:32px;display:block;line-height:1}
+.hero .visual .rate .stars{color:#F0B35A;letter-spacing:2px;font-size:13px}
+.hero .visual .rate small{display:block;font-size:12.5px;color:#CBD0D8;margin-top:4px;line-height:1.35}
+.trust{background:var(--slate);color:#fff}
+.trust .titem b{color:#fff}
+.trust .titem span{color:#C3C9D3}
+.trust .titem .ic{background:rgba(194,89,42,.25);color:#F0B08C}
+.titem{border-left:1px solid rgba(255,255,255,.1)}.titem:first-child{border-left:0}
+.services{background:var(--stone)}
+.fcard{border-radius:160px 160px 18px 18px}
+.fcard .txt{text-align:center;width:100%;padding:26px 30px 30px}
+.scard{background:#fff}
+.about{background:#fff}
+.about p{color:#47505F}
+.about-grid{grid-template-columns:1.05fr .95fr}
+.about .photo img{border-radius:200px 200px 18px 18px}
+.about .photo .badge{background:var(--copper);color:#fff;border-radius:14px}
+.about .photo .badge span{color:#FBE6DA}
+.hours{background:var(--stone);border:1px solid #E4DCCB}
+.hours h3{border-bottom:1px solid #E4DCCB}
+.hours h3 svg{color:var(--copper)}
+.hours td{border-bottom:1px solid #E4DCCB;color:#47505F}
+.hours td:last-child{color:var(--slate)}
+.hours .note{color:var(--muted)}
+.areas{background:var(--stone2)}
+.area-card{background:#fff;border:1px solid #E4DCCB}
+.area-card p{color:var(--muted)}
+.area-pills span{background:var(--stone);border:1px solid #E0D7C5;color:var(--slate)}
+.area-pills svg{color:var(--copper)}
+.visit{background:var(--slate);color:#fff}
+.visit::before{content:"";position:absolute;right:-50px;top:-50px;width:200px;height:200px;border-radius:50%;border:2px solid rgba(194,89,42,.55)}
+.visit .rows svg{color:#F0B08C}
+.contact{background:var(--stone)}
+.form{box-shadow:0 24px 50px -34px rgba(30,41,59,.4)}
+@media (max-width:1024px){.titem:nth-child(3){border-left:0;border-top:1px solid rgba(255,255,255,.1)}.titem:nth-child(4){border-top:1px solid rgba(255,255,255,.1)}}
+@media (max-width:900px){
+ .hero .wrap{grid-template-columns:1fr;padding:48px 0 64px;gap:48px}
+ .hero .visual{max-width:460px;margin:0 auto;width:100%}
+ .hero .visual .arch{aspect-ratio:4/4}
+}
+@media (max-width:600px){.hero h1{font-size:40px}.hero .visual{padding:0 0 22px 16px}.hero .visual .rate{right:0;padding:12px 14px}.hero .visual .rate b{font-size:28px}.titem{border-left:0;border-top:1px solid rgba(255,255,255,.1)}.titem:first-child{border-top:0}}
+
+@media (max-width:900px){.about-grid{grid-template-columns:1fr}}
+@media (max-width:600px){.hours td:last-child{white-space:nowrap}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="concept"><div class="wrap"><span class="tag">Concept</span><span><b>UNOFFICIAL WEBSITE CONCEPT / DEMONSTRATION CREATED BY VANPAGE</b> — Not affiliated with or endorsed by West Yorkshire Heating &amp; Plumbing Services Limited</span></div></div>
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="West Yorkshire Heating &amp; Plumbing Services Limited, back to top">
+      <span class="mark" aria-hidden="true"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4 0 7-2.7 7-6.5 0-4.5-4-6.5-4.5-11-2 1.5-3 3.5-3 5.5-1-.7-1.6-1.8-1.8-3C8 8.5 5 11 5 15.5 5 19.3 8 22 12 22z"/></svg></span>
+      <span><span class="name">West Yorkshire Heating</span><span class="sub">&amp; Plumbing Services · Shipley</span></span>
+    </a>
+    <nav class="nav" aria-label="Main"><a href="#services">Services</a><a href="#about">About</a><a href="#areas">Areas</a><a href="#contact">Contact</a></nav>
+    <a class="btn btn-primary call" href="tel:+441274581319"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>01274 581319</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <nav class="mnav" id="mobile-nav" aria-label="Mobile"><a href="#services">Services</a><a href="#about">About</a><a href="#areas">Areas</a><a href="#contact">Contact</a><a href="tel:+441274581319">Call 01274 581319</a></nav>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="copy">
+      <div class="eyebrow">Family-run · Shipley, West Yorkshire</div>
+      <h1>Boilers, central heating &amp; plumbing, with a <em>personal</em> touch</h1>
+      <p class="lead">West Yorkshire Heating &amp; Plumbing Services is a small, family-run business in Shipley, looking after boiler, central heating, gas and general plumbing repairs and installations across Shipley, Keighley and the surrounding areas.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="tel:+441274581319"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call 01274 581319</a>
+        <a class="btn btn-ghost" href="mailto:westyorkshireheating@gmail.com"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email us</a>
+      </div>
+      <div class="hero-meta"><div><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Mobile 07775 851193</div><div><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Listed as open 24 hours</div></div>
+    </div>
+    <div class="visual">
+      <div class="arch"><img src="./assets/vp035-hero.jpg" srcset="./assets/vp035-hero-sm.jpg 760w, ./assets/vp035-hero.jpg 1280w" sizes="(max-width:900px) 100vw, 45vw" width="1280" height="720" alt="Illustrative photo of a white designer radiator on an exposed stone wall in a warm Yorkshire home interior" fetchpriority="high"></div>
+      <div class="rate"><b>5.0★</b><div class="stars" aria-hidden="true">★★★★★</div><small>From 83 reviews on<br>Which? Trusted Traders</small></div>
+    </div>
+  </div>
+</section>
+
+<div class="trust" aria-label="Trust signals">
+  <div class="wrap">
+    <div class="titem"><div class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"/></svg></div><div><b>5.0★</b><span>From 83 reviews on Which? Trusted Traders</span></div></div>
+    <div class="titem"><div class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4 0 7-2.7 7-6.5 0-4.5-4-6.5-4.5-11-2 1.5-3 3.5-3 5.5-1-.7-1.6-1.8-1.8-3C8 8.5 5 11 5 15.5 5 19.3 8 22 12 22z"/></svg></div><div><b>Family-run</b><span>Boiler, heating, gas &amp; plumbing</span></div></div>
+    <div class="titem"><div class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Shipley</b><span>Keighley &amp; surrounding areas</span></div></div>
+    <div class="titem"><div class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16"/><path d="M15 9h4a1 1 0 0 1 1 1v11"/><path d="M8 8h3M8 12h3M8 16h3"/><path d="M2 21h20"/></svg></div><div><b>Since 2000</b><span>Limited company · Co. no. 04121338</span></div></div>
+  </div>
+</div>
+
+<section class="sec services" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="kicker">Our services</div><h2>From a leaking tap to<br>full central heating</h2></div>
+      <p>Every service listed here is taken from the services West Yorkshire Heating &amp; Plumbing publishes.</p>
+    </div>
+    
+    <div class="svc-feature">
+<article class="fcard"><img src="./assets/vp035-boiler.jpg" srcset="./assets/vp035-boiler-sm.jpg 760w, ./assets/vp035-boiler.jpg 960w" sizes="(max-width:900px) 100vw, 33vw" width="960" height="720" alt="Illustrative photo of a neatly installed combi boiler with copper pipework in a kitchen" loading="lazy"><div class="txt"><div class="num">01</div><h3>Boilers</h3><p>Boiler installation, repair and servicing.</p></div></article>
+<article class="fcard"><img src="./assets/vp035-hero.jpg" srcset="./assets/vp035-hero-sm.jpg 760w, ./assets/vp035-hero.jpg 1280w" sizes="(max-width:900px) 100vw, 33vw" width="1280" height="720" alt="Illustrative photo of a designer radiator on a stone wall" loading="lazy"><div class="txt"><div class="num">02</div><h3>Central heating</h3><p>Central heating installation and servicing, radiators and underfloor heating.</p></div></article>
+<article class="fcard"><img src="./assets/vp035-valves.jpg" srcset="./assets/vp035-valves-sm.jpg 760w, ./assets/vp035-valves.jpg 960w" sizes="(max-width:900px) 100vw, 33vw" width="960" height="720" alt="Illustrative photo of hands connecting a pressure gauge to heating valves and copper pipework" loading="lazy"><div class="txt"><div class="num">03</div><h3>Plumbing &amp; gas</h3><p>General plumbing, emergency plumbing, gas installations, fires and cookers.</p></div></article>
+    </div>
+    <div class="svc-grid">
+<div class="scard"><div class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M6 12V5a2 2 0 0 1 4 0"/><path d="M7 19l-1 2M17 19l1 2"/></svg></div><div><h3>Bathrooms &amp; wet rooms</h3><p>Bathroom fitting, design, refurbishment, wet rooms and accessible bathrooms.</p></div></div>
+<div class="scard"><div class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11z"/></svg></div><div><h3>Emergency plumbing</h3><p>Emergency plumbing services.</p></div></div>
+<div class="scard"><div class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4 0 7-2.7 7-6.5 0-4.5-4-6.5-4.5-11-2 1.5-3 3.5-3 5.5-1-.7-1.6-1.8-1.8-3C8 8.5 5 11 5 15.5 5 19.3 8 22 12 22z"/></svg></div><div><h3>Gas fires &amp; cookers</h3><p>Gas fire repair and servicing, and gas cooker installation.</p></div></div>
+<div class="scard"><div class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"/></svg></div><div><h3>Unvented cylinders &amp; water softeners</h3><p>Installation and maintenance of unvented cylinders and water softeners.</p></div></div>
+<div class="scard"><div class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></div><div><h3>Power flushing</h3><p>Power flushing for central heating systems.</p></div></div>
+<div class="scard"><div class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div><div><h3>Gas safety &amp; LPG</h3><p>Gas safety testing; qualified to work with natural gas and LPG.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec about" id="about">
+  <div class="wrap about-grid">
+    <div>
+      <div class="kicker">About us</div>
+      <h2>A small, family-run<br>heating business</h2>
+      <p>West Yorkshire Heating &amp; Plumbing Services Limited was established in 1997 and is based on Shaftesbury Avenue in Shipley. It is a small, family-run business whose priority is customer care and professional service.</p>
+      <ul class="ticks"><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Boiler, central heating, gas engineering and general plumbing</span></li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Natural gas and LPG work</span></li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Bathrooms, wet rooms and accessible bathrooms</span></li></ul>
+      <div class="hours">
+        <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Opening hours</h3>
+        <table><tr><td>Monday – Sunday</td><td>Listed as open 24 hours</td></tr></table>
+        <p class="note">Opening hours as listed on the business's Which? Trusted Traders profile.</p>
+      </div>
+    </div><div class="photo"><img src="./assets/vp035-boiler.jpg" srcset="./assets/vp035-boiler-sm.jpg 760w, ./assets/vp035-boiler.jpg 960w" sizes="(max-width:900px) 100vw, 50vw" width="960" height="720" alt="Illustrative photo of a combi boiler installation with copper pipework" loading="lazy"><div class="badge"><b>2000</b><span>Limited company incorporated</span></div></div>
+  </div>
+</section>
+
+<section class="sec areas" id="areas">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="kicker">Areas covered</div><h2>Shipley, Keighley<br>&amp; surrounding areas</h2></div></div>
+    <div class="area-grid">
+      <div class="area-card">
+        <h3>Areas covered</h3>
+        <p>West Yorkshire Heating &amp; Plumbing Services serves customers in Shipley, Keighley and the surrounding West Yorkshire areas.</p>
+        <div class="area-pills"><span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Shipley</span><span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Keighley</span><span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Surrounding West Yorkshire</span></div>
+      </div>
+      <div class="visit">
+        <h3>Find us</h3>
+        <address>West Yorkshire Heating &amp; Plumbing Services Limited<br>31 Shaftesbury Avenue<br>Shipley, West Yorkshire<br>BD18 2JX</address>
+        <div class="rows">
+          <a href="tel:+441274581319"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>01274 581319</a>
+          <a href="tel:+447775851193"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>07775 851193 (Mobile)</a>
+          <a href="mailto:westyorkshireheating@gmail.com"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>westyorkshireheating@<wbr>gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec contact" id="contact">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="kicker">Contact</div><h2>Get in touch</h2></div><p>Call or email to discuss a boiler, heating, plumbing or bathroom job.</p></div>
+    <div class="contact-grid">
+      <div class="cside">
+        <a class="cline" href="tel:+441274581319"><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span><small>Call</small><b>01274 581319</b></span></a>
+        <a class="cline" href="tel:+447775851193"><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span><small>Mobile</small><b>07775 851193</b></span></a>
+        <a class="cline" href="mailto:westyorkshireheating@gmail.com"><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><small>Email</small><b>westyorkshireheating@<wbr>gmail.com</b></span></a>
+        <div class="cline plain"><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span><span><small>Address</small><b>31 Shaftesbury Avenue, Shipley, West Yorkshire, BD18 2JX</b></span></div>
+        <div class="cline plain"><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><small>Opening hours</small><b>Listed as open 24 hours (Which? Trusted Traders)</b></span></div>
+      </div>
+      <form class="form" id="demo-form" novalidate>
+        <h3>Enquiry form</h3>
+        <p class="note">Demonstration only — this form does not send anything. Please call or email instead.</p>
+        <div class="frow">
+          <div><label for="n">Name</label><input id="n" name="name" type="text" autocomplete="off"></div>
+          <div><label for="p">Phone</label><input id="p" name="phone" type="tel" autocomplete="off"></div>
+        </div>
+        <label for="r">Postcode</label><input id="r" name="detail" type="text" autocomplete="off">
+        <label for="s">Service needed</label>
+        <select id="s" name="service"><option>Boiler installation / repair / service</option><option>Central heating</option><option>Plumbing repair</option><option>Emergency plumbing</option><option>Bathroom / wet room</option><option>Gas fire / cooker</option><option>Something else</option></select>
+        <label for="m">Message</label><textarea id="m" name="message"></textarea>
+        <button class="btn btn-primary" type="submit">Send enquiry (demo)</button>
+        <div class="form-msg" id="form-msg" tabindex="-1" role="status">This is a demonstration form on an unofficial concept page, so nothing has been sent. Please contact West Yorkshire Heating &amp; Plumbing Services Limited directly on 01274 581319 or at westyorkshireheating@gmail.com.</div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><h3>West Yorkshire Heating &amp; Plumbing Services Limited</h3><p>Family-run boiler, heating, gas &amp; plumbing<br>31 Shaftesbury Avenue, Shipley, West Yorkshire, BD18 2JX</p></div>
+      <div><h3>Contact</h3><ul><li><a href="tel:+441274581319">01274 581319</a></li><li><a href="tel:+447775851193">07775 851193</a></li><li><a href="mailto:westyorkshireheating@gmail.com">westyorkshireheating@<wbr>gmail.com</a></li></ul></div>
+      <div><h3>Company</h3><ul><li>Active UK limited company</li><li>Company no. 04121338</li><li>Incorporated 8 December 2000</li></ul></div>
+    </div>
+    <div class="disclaimer"><strong>UNOFFICIAL WEBSITE CONCEPT / DEMONSTRATION CREATED BY VANPAGE.</strong> This page is an unofficial example created by Vanpage to show how a website for West Yorkshire Heating &amp; Plumbing Services Limited could look. Vanpage is not affiliated with, endorsed by or commissioned by West Yorkshire Heating &amp; Plumbing Services Limited, and this is not the business's official website. Information is taken from public sources and would be confirmed with the business before any use. The enquiry form is a demonstration only and sends nothing. Photographs are illustrative trade images used for this concept demonstration only and do not show the business's premises, staff, customers or homes.</div>
+    <div class="fbottom"><span>Concept demonstration · not for publication</span><span>Review summary: 5.0★ from 83 reviews (Which? Trusted Traders)</span></div>
+  </div>
+</footer>
+
+<div class="callbar" aria-label="Quick contact">
+  <a class="btn btn-primary" href="tel:+441274581319"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call 01274 581319</a>
+  <a class="btn btn-ghost" href="mailto:westyorkshireheating@gmail.com"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
+</div>
+
+<script>
+(function(){
+  var b=document.querySelector('.menu-btn'), m=document.getElementById('mobile-nav');
+  if(b&&m){b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});
+    m.addEventListener('click',function(e){if(e.target.closest('a')){m.classList.remove('open');b.setAttribute('aria-expanded','false');}});}
+  var f=document.getElementById('demo-form');
+  if(f){f.addEventListener('submit',function(e){e.preventDefault();var msg=document.getElementById('form-msg');msg.classList.add('show');msg.focus();});}
+})();
+</script>
+</body>
+</html>

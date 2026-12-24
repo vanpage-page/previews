@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Vanpage builds fast, mobile-first one-page websites and tidies up Google Business Profiles for established UK tradespeople. We build an unofficial preview first — you only pay if you want to go live.">
+<meta name="theme-color" content="#0E1B2C">
+<title>Vanpage — One-page websites &amp; Google Business Profile tidy-ups for UK tradespeople</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E1B2C'/%3E%3Cpath d='M8 9l8 15 8-15' fill='none' stroke='%23F2B441' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="./assets/fonts/fraunces.woff" as="font" type="font/woff">
+<link rel="preload" href="./assets/fonts/manrope.woff" as="font" type="font/woff">
+<style>
+@font-face{font-family:'Fraunces';src:url('./assets/fonts/fraunces.woff') format('woff');font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Manrope';src:url('./assets/fonts/manrope.woff') format('woff');font-weight:200 800;font-style:normal;font-display:swap}
+
+:root{
+  --ink:#0E1B2C;--ink2:#16283E;--ink3:#1E3450;
+  --paper:#FBF9F5;--paper2:#F3EFE7;--line:#E4DDD0;--line2:#D6CDBD;
+  --amber:#F2B441;--amber-h:#F7C463;--amber-d:#8A5A06;
+  --text:#14202E;--muted:#4F5B6A;--muted-d:#B9C4D2;
+  --display:'Fraunces',Georgia,'Times New Roman',serif;--body:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--body);color:var(--text);background:var(--paper);font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.08;font-weight:600;letter-spacing:-.012em}
+p{margin:0}
+.wrap{width:min(1180px,100% - 48px);margin-inline:auto}
+section[id]{scroll-margin-top:84px}
+.skip{position:absolute;left:-999px;top:0;background:#fff;color:#000;padding:8px 12px;z-index:100}.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:4px}
+svg.i{width:20px;height:20px;flex:none}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:12px 22px;border-radius:10px;font-weight:700;font-size:15.5px;text-decoration:none;border:1.5px solid transparent;transition:background .18s,border-color .18s,transform .18s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.btn-amber{background:var(--amber);color:#1A1204}
+.btn-amber:hover{background:var(--amber-h)}
+.btn-ghost{border-color:rgba(255,255,255,.38);color:#fff}
+.btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.06)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:var(--ink3)}
+.btn-line{border-color:var(--line2);color:var(--ink);background:#fff}
+.btn-line:hover{border-color:var(--ink)}
+
+/* header */
+.hdr{position:sticky;top:0;z-index:40;background:rgba(14,27,44,.94);color:#fff;border-bottom:1px solid rgba(242,180,65,.28);backdrop-filter:saturate(140%) blur(10px);-webkit-backdrop-filter:saturate(140%) blur(10px)}
+.hdr .wrap{display:flex;align-items:center;gap:28px;height:76px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;margin-right:auto}
+.brand .mark{width:40px;height:40px;border-radius:10px;background:var(--amber);display:grid;place-items:center;flex:none}
+.brand .mark svg{width:22px;height:22px}
+.brand .word{font-family:var(--display);font-weight:650;font-size:26px;letter-spacing:-.02em;line-height:1}
+.brand .word span{color:var(--amber)}
+.nav{display:flex;gap:26px}
+.nav a{text-decoration:none;color:#DCE3EC;font-weight:600;font-size:15px}
+.nav a:hover{color:#fff}
+.hdr .btn{min-height:44px;padding:9px 18px;font-size:15px}
+.menu-btn{display:none;width:44px;height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.28);background:transparent;color:#fff;align-items:center;justify-content:center;cursor:pointer}
+.hdr .mnav{display:none;border-top:1px solid rgba(255,255,255,.1);padding:8px 0 14px}
+.mnav a{display:block;padding:12px 0;color:#E6EBF2;text-decoration:none;font-weight:600;border-bottom:1px solid rgba(255,255,255,.07)}
+.hdr .mnav.open{display:flex;flex-direction:column;align-items:stretch;height:auto;gap:0}
+
+/* hero */
+.hero{position:relative;background:var(--ink);color:#fff;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  radial-gradient(900px 520px at 88% 18%,rgba(242,180,65,.16),transparent 62%),
+  radial-gradient(700px 500px at 0% 100%,rgba(60,110,170,.18),transparent 60%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.35;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(180deg,#000,transparent 85%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%)}
+.hero .wrap{display:grid;grid-template-columns:1.02fr .98fr;gap:56px;align-items:center;padding:88px 0 96px}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--amber-d)}
+.kicker::before{content:"";width:26px;height:2px;background:currentColor;border-radius:2px}
+.hero .kicker{color:var(--amber)}
+h1{font-size:clamp(38px,4.6vw,62px);margin:18px 0 0;letter-spacing:-.022em}
+h1 em{font-style:italic;font-weight:500;color:var(--amber)}
+.hero .lead{margin-top:22px;font-size:18.5px;line-height:1.65;color:#CFD8E3;max-width:36em}
+.promise{margin-top:26px;display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:12px;background:rgba(242,180,65,.1);border:1px solid rgba(242,180,65,.38);color:#FFF4DC;font-size:17px;line-height:1.5;max-width:36em}
+.promise svg{color:var(--amber);margin-top:3px;width:22px;height:22px}
+.promise strong{color:#fff}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.hero-points{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 22px;color:#C3CEDB;font-size:14.5px;font-weight:600}
+.hero-points li{display:flex;align-items:center;gap:8px}
+.hero-points svg{width:17px;height:17px;color:var(--amber)}
+.hero-visual{position:relative}
+.hero-visual a{display:block;border-radius:16px;overflow:hidden;box-shadow:0 30px 70px -20px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.08)}
+.hero-visual .cap{position:absolute;left:18px;bottom:-18px;display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--ink);font-size:13px;font-weight:700;padding:9px 14px;border-radius:999px;box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}
+.hero-visual .cap b{color:var(--amber-d)}
+
+/* sections */
+.sec{padding:96px 0}
+.sec-head{max-width:720px;margin-bottom:48px}
+.sec-head.center{margin-inline:auto;text-align:center}
+.sec-head.center .kicker::before{display:none}
+h2{font-size:clamp(30px,3.4vw,44px);margin-top:14px}
+.sec-head p{margin-top:16px;color:var(--muted);font-size:18px}
+
+/* examples */
+.examples{background:var(--paper2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ex-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+.ex{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;transition:transform .2s,box-shadow .2s,border-color .2s}
+.ex:hover{transform:translateY(-3px);box-shadow:0 24px 44px -26px rgba(14,27,44,.45);border-color:var(--line2)}
+.ex .shot{position:relative;background:#E4E9F0;overflow:hidden}
+.ex .shot img{width:100%;aspect-ratio:3/2;object-fit:cover;transition:transform .35s}
+.ex:hover .shot img{transform:scale(1.015)}
+.ex .badge{position:absolute;top:14px;left:14px;background:rgba(14,27,44,.92);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;border-radius:6px;border:1px solid rgba(242,180,65,.55)}
+.ex .body{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 22px 22px}
+.ex h3{font-size:23px;font-weight:600}
+.ex .meta{margin-top:5px;color:var(--muted);font-size:15px}
+.ex .go{display:inline-flex;align-items:center;gap:7px;flex:none;font-weight:800;font-size:14.5px;color:var(--ink);background:var(--paper2);border:1px solid var(--line);padding:10px 14px;border-radius:9px}
+.ex:hover .go{background:var(--amber);border-color:var(--amber)}
+.ex-note{margin-top:28px;display:flex;gap:12px;align-items:flex-start;color:var(--muted);font-size:14.5px;max-width:820px}
+.ex-note svg{margin-top:3px;color:var(--amber-d)}
+
+/* included */
+.inc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.inc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px 26px 26px}
+.inc .ic{width:48px;height:48px;border-radius:12px;background:var(--ink);color:var(--amber);display:grid;place-items:center;margin-bottom:18px}
+.inc .ic svg{width:24px;height:24px}
+.inc h3{font-size:21.5px}
+.inc p{margin-top:10px;color:var(--muted);font-size:15.5px}
+
+/* how it works */
+.how{background:var(--ink);color:#fff}
+.how .sec-head p{color:var(--muted-d)}
+.how .kicker{color:var(--amber)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s}
+.step{position:relative;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.035);border-radius:16px;padding:30px 26px 28px}
+.step .n{font-family:var(--display);font-size:20px;font-weight:650;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--amber);color:#1A1204;margin-bottom:20px}
+.step h3{font-size:23px}
+.step p{margin-top:10px;color:#C3CEDB;font-size:16px}
+
+/* pricing */
+.price-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:stretch}
+.price{background:var(--ink);color:#fff;border-radius:20px;padding:40px 40px 38px;position:relative;overflow:hidden}
+.price::after{content:"";position:absolute;right:-120px;top:-120px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(242,180,65,.22),transparent 68%)}
+.price .lbl{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.price .amt{font-family:var(--display);font-weight:600;font-size:clamp(44px,5vw,64px);line-height:1;margin-top:16px;letter-spacing:-.02em}
+.price .amt small{font-family:var(--body);font-size:17px;font-weight:600;color:#C3CEDB;letter-spacing:0;margin-left:8px}
+.price .sub{margin-top:14px;color:#D5DDE7;font-size:17px}
+.price ul{list-style:none;margin:26px 0 30px;padding:0;display:grid;gap:12px}
+.price li{display:flex;gap:11px;align-items:flex-start;color:#E6EBF2;font-size:16px}
+.price li svg{color:var(--amber);margin-top:4px;width:19px;height:19px}
+.tiers{display:grid;gap:18px}
+.tier{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 28px}
+.tier .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.tier h3{font-size:22px}
+.tier .p{font-family:var(--display);font-size:32px;font-weight:650;color:var(--ink);white-space:nowrap}
+.tier p{margin-top:8px;color:var(--muted);font-size:15.5px}
+.tier .own{grid-column:1/-1}
+.fineprint{margin-top:22px;color:var(--muted);font-size:14.5px}
+
+/* contact */
+.contact{background:var(--paper2);border-top:1px solid var(--line)}
+.contact .box{background:#fff;border:1px solid var(--line);border-radius:22px;padding:56px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.contact h2{margin-top:14px}
+.contact p.lead{margin-top:16px;color:var(--muted);font-size:18px}
+.mail-card{background:var(--ink);color:#fff;border-radius:16px;padding:28px}
+.mail-card .t{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.mail-card a.addr{display:block;margin-top:10px;font-family:var(--display);font-size:25px;font-weight:600;text-decoration:none;word-break:break-all}
+.mail-card a.addr:hover{color:var(--amber)}
+.mail-card .btn{margin-top:20px;width:100%}
+
+/* footer */
+footer{background:#091321;color:#B9C4D2;padding:54px 0 28px;font-size:14.5px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px;padding-bottom:30px;border-bottom:1px solid rgba(255,255,255,.09)}
+footer .brand .word{color:#fff}
+footer .about{margin-top:14px;max-width:34em;line-height:1.6}
+footer h3{font-family:var(--body);color:#fff;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+footer a{color:#DCE3EC;text-decoration:none}
+footer a:hover{color:var(--amber)}
+.fnote{margin-top:22px;font-size:13.5px;line-height:1.6;color:#93A1B3}
+.fbottom{margin-top:14px;font-size:13px;color:#7F8DA0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* sticky mobile CTA */
+.sticky{display:none}
+
+@media (max-width:1024px){
+  .hero .wrap{grid-template-columns:1fr;gap:56px;padding:72px 0 84px}
+  .hero-visual{max-width:680px}
+  .inc-grid{grid-template-columns:repeat(2,1fr)}
+  .price-grid{grid-template-columns:1fr}
+  .contact .box{grid-template-columns:1fr;padding:44px}
+}
+@media (max-width:860px){
+  .nav,.hdr .cta{display:none}
+  .menu-btn{display:inline-flex}
+  .ex-grid,.steps{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr;gap:28px}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .wrap{width:calc(100% - 36px)}
+  .hdr .wrap{height:66px;gap:12px}
+  .brand .mark{width:36px;height:36px;border-radius:9px}
+  .brand .word{font-size:23px}
+  .hero .wrap{padding:48px 0 64px;gap:48px}
+  .hero .lead{font-size:17px}
+  .promise{font-size:16px;padding:14px 15px}
+  .hero-cta .btn{width:100%}
+  .hero-visual .cap{left:12px;bottom:-16px;font-size:12px;padding:8px 12px}
+  .sec{padding:68px 0}
+  .sec-head{margin-bottom:32px}
+  .sec-head p{font-size:16.5px}
+  .inc-grid{grid-template-columns:1fr;gap:14px}
+  .inc{padding:22px 20px}
+  .ex .body{flex-direction:column;align-items:flex-start;gap:14px;padding:18px 18px 20px}
+  .ex .go{width:100%;justify-content:center}
+  .ex h3{font-size:21px}
+  .price{padding:30px 24px 28px}
+  .tier{padding:22px 20px}
+  .contact .box{padding:30px 20px;border-radius:18px;gap:26px}
+  .mail-card{padding:22px 20px}
+  .mail-card a.addr{font-size:21px}
+  .sticky{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;gap:10px;align-items:center;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(9,19,33,.97);border-top:1px solid rgba(242,180,65,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .sticky .txt{color:#DCE3EC;font-size:12.5px;line-height:1.3;font-weight:600;flex:1;min-width:0}
+  .sticky .txt b{display:block;color:#fff;font-size:13.5px}
+  .sticky .btn{min-height:46px;padding:10px 16px;font-size:14.5px}
+  body{padding-bottom:76px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Vanpage, back to top">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#0E1B2C" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6l7 13 7-13"/></svg></span>
+      <span class="word">Vanpage<span>.</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#examples">Examples</a>
+      <a href="#included">What's included</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-amber cta" href="mailto:info.vanpage@gmail.com?subject=Vanpage%20website%20preview">Email us</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <nav class="mnav wrap" id="mobile-nav" aria-label="Mobile">
+    <a href="#examples">Examples</a>
+    <a href="#included">What's included</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#how">How it works</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="kicker">For established UK tradespeople</span>
+      <h1>Fast, mobile-first <em>one-page websites</em> and Google Business Profile tidy-ups.</h1>
+      <p class="lead">Built specifically for established UK trades — landscapers, driveway specialists, plumbers, heating engineers and independent garages — so local customers can see what you do and get in touch in a couple of taps.</p>
+      <div class="promise">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+        <span><strong>We build an unofficial preview first — you only pay if you want to go live.</strong></span>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-amber" href="mailto:info.vanpage@gmail.com?subject=Vanpage%20website%20preview">Ask about a free preview</a>
+        <a class="btn btn-ghost" href="#examples">See example previews</a>
+      </div>
+      <ul class="hero-points">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>One-off fee, no monthly retainer</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>You own your domain and hosting</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>No obligation</li>
+      </ul>
+    </div>
+    <div class="hero-visual">
+      <a href="https://vanpage-page.github.io/previews/vp-038-ft-gearing-landscapes.html" target="_blank" rel="noopener" aria-label="Open the unofficial concept preview for FT Gearing Landscape Services (opens in a new tab)">
+        <picture>
+          <source type="image/webp" srcset="./assets/vp-038-ft-gearing-landscapes-thumb-sm.webp 800w, ./assets/vp-038-ft-gearing-landscapes-thumb.webp 1200w" sizes="(max-width:1024px) 92vw, 560px">
+          <img src="./assets/vp-038-ft-gearing-landscapes-thumb.jpg" width="1200" height="800" alt="Desktop and mobile view of the unofficial concept website Vanpage built for FT Gearing Landscape Services" fetchpriority="high">
+        </picture>
+      </a>
+      <span class="cap"><b>Example:</b> unofficial concept preview</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec examples" id="examples">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Examples</span>
+      <h2>See what your website could look like</h2>
+      <p>Here are four unofficial concept previews we've built for real UK trades. Each one is designed around that business's own services, contact details and area. Tap any example to open the full page.</p>
+    </div>
+    <div class="ex-grid">
+      <a class="ex" href="https://vanpage-page.github.io/previews/vp-038-ft-gearing-landscapes.html" target="_blank" rel="noopener">
+        <div class="shot">
+          <span class="badge">Unofficial concept example</span>
+          <picture>
+            <source type="image/webp" srcset="./assets/vp-038-ft-gearing-landscapes-thumb-sm.webp 800w, ./assets/vp-038-ft-gearing-landscapes-thumb.webp 1200w" sizes="(max-width:860px) 92vw, 560px">
+            <img src="./assets/vp-038-ft-gearing-landscapes-thumb.jpg" width="1200" height="800" loading="lazy" alt="Unofficial concept preview for FT Gearing Landscape Services, shown on desktop and mobile">
+          </picture>
+        </div>
+        <div class="body">
+          <div><h3>FT Gearing Landscape Services</h3><p class="meta">Landscaping · Stevenage</p></div>
+          <span class="go">View preview <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </div>
+      </a>
+      <a class="ex" href="https://vanpage-page.github.io/previews/vp-040-minters-paving.html" target="_blank" rel="noopener">
+        <div class="shot">
+          <span class="badge">Unofficial concept example</span>
+          <picture>
+            <source type="image/webp" srcset="./assets/vp-040-minters-paving-thumb-sm.webp 800w, ./assets/vp-040-minters-paving-thumb.webp 1200w" sizes="(max-width:860px) 92vw, 560px">
+            <img src="./assets/vp-040-minters-paving-thumb.jpg" width="1200" height="800" loading="lazy" alt="Unofficial concept preview for Minters Paving, shown on desktop and mobile">
+          </picture>
+        </div>
+        <div class="body">
+          <div><h3>Minters Paving</h3><p class="meta">Driveways &amp; Paving · Bognor Regis</p></div>
+          <span class="go">View preview <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </div>
+      </a>
+      <a class="ex" href="https://vanpage-page.github.io/previews/vp-001-warne-motors-bury.html" target="_blank" rel="noopener">
+        <div class="shot">
+          <span class="badge">Unofficial concept example</span>
+          <picture>
+            <source type="image/webp" srcset="./assets/vp-001-warne-motors-bury-thumb-sm.webp 800w, ./assets/vp-001-warne-motors-bury-thumb.webp 1200w" sizes="(max-width:860px) 92vw, 560px">
+            <img src="./assets/vp-001-warne-motors-bury-thumb.jpg" width="1200" height="800" loading="lazy" alt="Unofficial concept preview for Warne Motors Bury, shown on desktop and mobile">
+          </picture>
+        </div>
+        <div class="body">
+          <div><h3>Warne Motors Bury</h3><p class="meta">Independent Garage · Bury St Edmunds</p></div>
+          <span class="go">View preview <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </div>
+      </a>
+      <a class="ex" href="https://vanpage-page.github.io/previews/vp-003-gd-plumbing-heating.html" target="_blank" rel="noopener">
+        <div class="shot">
+          <span class="badge">Unofficial concept example</span>
+          <picture>
+            <source type="image/webp" srcset="./assets/vp-003-gd-plumbing-heating-thumb-sm.webp 800w, ./assets/vp-003-gd-plumbing-heating-thumb.webp 1200w" sizes="(max-width:860px) 92vw, 560px">
+            <img src="./assets/vp-003-gd-plumbing-heating-thumb.jpg" width="1200" height="800" loading="lazy" alt="Unofficial concept preview for G &amp; D Plumbing &amp; Heating, shown on desktop and mobile">
+          </picture>
+        </div>
+        <div class="body">
+          <div><h3>G &amp; D Plumbing &amp; Heating</h3><p class="meta">Plumbing &amp; Heating · Sudbury</p></div>
+          <span class="go">View preview <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </div>
+      </a>
+    </div>
+    <p class="ex-note"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>These are unofficial concept examples created by Vanpage to show what a website could look like. They are not affiliated with, endorsed by or commissioned by the businesses shown.</span></p>
+  </div>
+</section>
+
+<section class="sec" id="included">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">What's included</span>
+      <h2>Everything a local trade needs online, and nothing it doesn't</h2>
+      <p>A simple, tidy one-page site built around your trade, plus a tidy-up of your Google Business Profile so both tell the same story.</p>
+    </div>
+    <div class="inc-grid">
+      <div class="inc">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg></div>
+        <h3>Mobile-first one-page website</h3>
+        <p>One clear page tailored to your trade — your services, the areas you cover and your contact details — designed to read well on a phone first.</p>
+      </div>
+      <div class="inc">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></div>
+        <h3>Click-to-call &amp; enquiry buttons</h3>
+        <p>Customers can ring you or send an email straight from the page, with your number easy to find at the top and bottom.</p>
+      </div>
+      <div class="inc">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4.5 13.5H11L10 22l8.5-11.5H12z"/></svg></div>
+        <h3>Fast loading</h3>
+        <p>Lightweight pages with sensibly sized images and fonts stored with the site, so they load quickly on mobile data.</p>
+      </div>
+      <div class="inc">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <h3>Google Business Profile tidy-up</h3>
+        <p>We help tidy up your Google Business Profile so your details, services and contact information are clear and consistent with your website.</p>
+      </div>
+      <div class="inc">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div>
+        <h3>Tweaks until you're happy</h3>
+        <p>Up to two rounds of tweaks to the wording, photos and services before launch, so the finished page sounds like your business.</p>
+      </div>
+      <div class="inc">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/></svg></div>
+        <h3>Simple setup, no retainer</h3>
+        <p>We get the site live on your domain. You buy and own your domain and hosting yourself, so you're never tied into an ongoing agency fee.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec how" id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">How it works</span>
+      <h2>Three simple steps, no pressure</h2>
+      <p>You see the work before you decide anything.</p>
+    </div>
+    <ol class="steps">
+      <li class="step"><div class="n">1</div><h3>View your free unofficial preview</h3><p>We put together an unofficial one-page preview for your business, so you can see exactly what it could look like before spending anything.</p></li>
+      <li class="step"><div class="n">2</div><h3>Ask for any tweaks</h3><p>Tell us what you'd like changed — photos, wording, services or contact details — and we'll adjust it.</p></li>
+      <li class="step"><div class="n">3</div><h3>Only pay when you're ready to go live</h3><p>If you're happy and want it live, it's a one-off fee. If not, there's nothing to pay and no obligation.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="pricing">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Pricing</span>
+      <h2>Simple, one-off pricing</h2>
+      <p>One payment if you decide to go live. No monthly retainer from us.</p>
+    </div>
+    <div class="price-grid">
+      <div class="price">
+        <span class="lbl">One-page website</span>
+        <div class="amt">£175–£225<small>one-off</small></div>
+        <p class="sub">From £175–£225 one-off, depending on extras — pay nothing unless you want to go live, no monthly retainer.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Free unofficial preview before you decide</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Up to two rounds of tweaks before launch</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Set up live on your own domain</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>No monthly retainer or lock-in</li>
+        </ul>
+        <a class="btn btn-amber" href="mailto:info.vanpage@gmail.com?subject=Vanpage%20pricing">Ask about a preview</a>
+      </div>
+      <div class="tiers">
+        <div class="tier">
+          <div class="top"><h3>Basic one-page</h3><span class="p">£175</span></div>
+          <p>A straightforward one-page site tailored to your services, areas covered, photos and contact details, with click-to-call and email.</p>
+        </div>
+        <div class="tier">
+          <div class="top"><h3>Enhanced one-page</h3><span class="p">£225</span></div>
+          <p>A fuller one-page build for businesses with more to show — specialist work, review highlights and more of your own job photos.</p>
+        </div>
+        <div class="tier">
+          <div class="top"><h3>Your domain &amp; hosting</h3></div>
+          <p>You buy and own your domain and hosting directly in your own name. If you don't have them yet, we'll walk you through setting them up.</p>
+        </div>
+      </div>
+    </div>
+    <p class="fineprint">We'll confirm the exact fee in writing before any work goes live, so there are no surprises.</p>
+  </div>
+</section>
+
+<section class="sec contact" id="contact">
+  <div class="wrap">
+    <div class="box">
+      <div>
+        <span class="kicker">Contact</span>
+        <h2>Want to see a preview for your business?</h2>
+        <p class="lead">Drop us an email with your business name and trade. We'll let you know how a free, unofficial preview could work for you — no obligation.</p>
+      </div>
+      <div class="mail-card">
+        <span class="t">Email Vanpage</span>
+        <a class="addr" href="mailto:info.vanpage@gmail.com">info.vanpage@gmail.com</a>
+        <a class="btn btn-amber" href="mailto:info.vanpage@gmail.com?subject=Vanpage%20website%20preview">Send us an email</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand" href="#top" aria-label="Vanpage, back to top">
+          <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#0E1B2C" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6l7 13 7-13"/></svg></span>
+          <span class="word">Vanpage<span>.</span></span>
+        </a>
+        <p class="about">One-page websites and Google Business Profile tidy-ups for established UK tradespeople.</p>
+      </div>
+      <div>
+        <h3>On this page</h3>
+        <ul>
+          <li><a href="#examples">Examples</a></li>
+          <li><a href="#included">What's included</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="mailto:info.vanpage@gmail.com">info.vanpage@gmail.com</a></li>
+          <li>UK trades only</li>
+        </ul>
+      </div>
+    </div>
+    <p class="fnote">Example previews shown on this page are unofficial concept examples created by Vanpage. They are not affiliated with, endorsed by or commissioned by the businesses shown. Vanpage does not guarantee enquiries, search rankings or results.</p>
+    <div class="fbottom"><span>© 2026 Vanpage</span><span>Made for UK tradespeople</span></div>
+  </div>
+</footer>
+
+<div class="sticky" role="region" aria-label="Quick contact">
+  <span class="txt"><b>Free unofficial preview</b>Only pay if you go live</span>
+  <a class="btn btn-amber" href="mailto:info.vanpage@gmail.com?subject=Vanpage%20website%20preview">Email us</a>
+</div>
+
+<script>
+(function(){
+  var b=document.querySelector('.menu-btn'), m=document.getElementById('mobile-nav');
+  b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Close menu':'Open menu');});
+  m.addEventListener('click',function(e){if(e.target.tagName==='A'){m.classList.remove('open');b.setAttribute('aria-expanded','false');}});
+})();
+</script>
+</body>
+</html>

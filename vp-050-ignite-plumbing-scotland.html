@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Unofficial website preview created by Vanpage for Ignite Plumbing Services (Scotland) LTD. Not affiliated with or commissioned by the business.">
+<title>Ignite Plumbing Services (Scotland) LTD — Unofficial Website Preview by Vanpage</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F2537'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23C85A2B'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:'Sora';src:url('./assets/fonts/sora.woff') format('woff');font-weight:700;font-style:normal;font-display:swap}
+
+@font-face{font-family:'Figtree';src:url('./assets/fonts/figtree.woff') format('woff');font-weight:400 800;font-style:normal;font-display:swap}
+:root{
+  --display:'Sora',system-ui,sans-serif;
+  --body:'Figtree',system-ui,sans-serif;
+  --ink:#122230; --muted:#4C5D6E; --bg:#FAF9F6;
+  --surface:#FFFFFF; --tint:#F0ECE4; --line:#E0D9CC;
+  --accent:#C85A2B; --accent-ink:#983F1A;
+  --hdr-bg:#0F2537; --hdr-fg:#FFFFFF;
+  --hero-bg:#0F2537; --btn-bg:#C85A2B;
+  --btn-hover:#A84820; --btn-fg:#FFFFFF;
+  --foot-bg:#0A1926; --r:8px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--body);color:var(--ink);background:var(--bg);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.1;letter-spacing:-0.01em}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+section[id]{scroll-margin-top:86px}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;color:#000;padding:8px 12px;z-index:100}
+.skip:focus{left:8px;top:8px}
+
+/* Unofficial concept bar */
+.concept{background:#090C10;color:#E6EAF0;font-size:13px;line-height:1.45;border-bottom:3px solid var(--accent)}
+.concept .wrap{display:flex;gap:10px;align-items:center;justify-content:center;padding:9px 0;text-align:center;flex-wrap:wrap}
+.concept .tag{display:inline-flex;align-items:center;background:var(--accent);color:#fff;font-weight:800;font-size:11px;letter-spacing:.1em;padding:3px 8px;border-radius:3px;text-transform:uppercase}
+
+/* Sticky header */
+.hdr{position:sticky;top:0;z-index:40;background:var(--hdr-bg);color:var(--hdr-fg);border-bottom:1px solid rgba(255,255,255,.12)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:74px;padding:10px 0}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0;flex:1 1 auto}
+.brand .mark{width:40px;height:40px;border-radius:var(--r);background:var(--accent);color:#fff;display:grid;place-items:center;flex:none}
+.brand .mark svg{width:22px;height:22px}
+.brand-text{min-width:0}
+.brand .name{font-family:var(--display);font-size:21px;font-weight:700;line-height:1.1;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand .sub{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.72);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav{display:flex;gap:24px;flex:none}
+.nav a{color:rgba(255,255,255,.84);text-decoration:none;font-size:14px;font-weight:600;padding:4px 0;border-bottom:2px solid transparent}
+.nav a:hover{color:#fff;border-bottom-color:var(--accent)}
+.hdr-cta{display:inline-flex;align-items:center;gap:8px;background:var(--btn-bg);color:var(--btn-fg);text-decoration:none;font-weight:700;font-size:14px;padding:10px 16px;border-radius:var(--r);flex:none;white-space:nowrap;transition:background .15s}
+.hdr-cta:hover{background:var(--btn-hover)}
+.hdr-cta svg{width:16px;height:16px;flex:none}
+
+/* Hero */
+.hero{background:var(--hero-bg);color:#fff;padding:56px 0 64px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.05fr 0.95fr;gap:44px;align-items:center}
+.badge-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.rating-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.22);padding:7px 13px;border-radius:999px;font-size:13px;font-weight:600;color:#fff}
+.rating-badge .stars{color:#FBBF24;letter-spacing:1px}
+.hero h1{font-size:clamp(34px,4.5vw,54px);font-weight:700;color:#fff;margin-bottom:18px}
+.hero .lead{font-size:18px;line-height:1.6;color:rgba(255,255,255,.86);margin:0 0 28px;max-width:54ch}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:var(--r);font-weight:700;font-size:15px;text-decoration:none;transition:background .15s,border-color .15s}
+.btn-primary{background:var(--btn-bg);color:var(--btn-fg)}
+.btn-primary:hover{background:var(--btn-hover)}
+.btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.32)}
+.btn-ghost:hover{background:rgba(255,255,255,.16)}
+.hero-media{position:relative}
+.hero-frame{border-radius:calc(var(--r) + 4px);overflow:hidden;border:1px solid rgba(255,255,255,.16);box-shadow:0 24px 50px rgba(0,0,0,.35);background:#111}
+.hero-frame img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.photo-note{font-size:12px;color:rgba(255,255,255,.68);margin:10px 0 0;line-height:1.45}
+
+/* Trust strip */
+.trust{background:var(--surface);border-bottom:1px solid var(--line);padding:28px 0}
+.trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.trust-card{padding:16px 20px;background:var(--tint);border:1px solid var(--line);border-radius:var(--r)}
+.trust-label{font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);font-weight:700}
+.trust-val{font-family:var(--display);font-size:28px;font-weight:700;color:var(--ink);margin:4px 0 2px}
+.trust-detail{font-size:14px;color:var(--muted);margin:0}
+
+/* Sections */
+.sec{padding:64px 0}
+.sec-tint{background:var(--tint);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:8px}
+.sec h2{font-size:clamp(26px,3.2vw,38px);margin-bottom:14px;color:var(--ink)}
+.sec-intro{font-size:17px;color:var(--muted);max-width:66ch;margin:0 0 34px}
+
+/* Services */
+.srv-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.srv-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.srv-card h3{font-size:22px;margin-bottom:16px;padding-bottom:12px;border-bottom:2px solid var(--accent);display:inline-block}
+.srv-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.srv-list li{display:flex;align-items:flex-start;gap:10px;font-size:15px;color:var(--ink)}
+.srv-list li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);margin-top:9px;flex:none}
+
+/* About / Craft split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.work-frame{border-radius:calc(var(--r) + 2px);overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.work-frame img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.work-cap{font-size:13px;color:var(--muted);padding:12px 16px;background:var(--surface);border-top:1px solid var(--line);margin:0}
+.area-pills{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 0;padding:0;list-style:none}
+.area-pills li{background:var(--surface);border:1px solid var(--line);padding:8px 14px;border-radius:999px;font-size:14px;font-weight:600;color:var(--ink)}
+.accred-box{margin-top:22px;padding:16px 18px;background:var(--surface);border-left:4px solid var(--accent);border-radius:0 var(--r) var(--r) 0;font-size:14px;color:var(--muted)}
+.accred-box strong{color:var(--ink);display:block;margin-bottom:3px}
+
+/* Contact */
+.contact-box{background:var(--hdr-bg);color:#fff;border-radius:calc(var(--r) + 4px);padding:40px;display:grid;grid-template-columns:1.1fr 0.9fr;gap:32px;align-items:center}
+.contact-box h2{color:#fff;margin-bottom:12px}
+.contact-box p{color:rgba(255,255,255,.82);margin:0 0 20px}
+.contact-list{display:grid;gap:14px}
+.contact-item{display:flex;flex-direction:column;padding:16px 20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:var(--r);text-decoration:none;color:#fff}
+.contact-item:hover{background:rgba(255,255,255,.14)}
+.contact-item span{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.7);margin-bottom:3px}
+.contact-item strong{font-size:18px;word-break:break-word}
+
+/* Footer */
+.foot{background:var(--foot-bg);color:rgba(255,255,255,.76);padding:34px 0;font-size:13px;line-height:1.6}
+.foot-inner{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-start}
+.foot strong{color:#fff}
+.foot-note{max-width:64ch;color:rgba(255,255,255,.68)}
+
+/* Mobile sticky call bar */
+.callbar{display:none}
+
+@media (max-width:960px){
+  .nav{display:none}
+  .hero-grid,.split,.contact-box{grid-template-columns:1fr;gap:28px}
+  .trust-grid,.srv-grid{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .wrap{width:min(1160px,100% - 32px)}
+  body{padding-bottom:74px}
+  .hdr .wrap{gap:10px;min-height:64px;padding:8px 0}
+  .brand .mark{width:34px;height:34px}
+  .brand .mark svg{width:18px;height:18px}
+  .brand .name{font-size:17px}
+  .brand .sub{font-size:10px}
+  .hdr-cta{padding:9px 12px;font-size:13px}
+  .hdr-cta .cta-num{display:none}
+  .hero{padding:34px 0 42px}
+  .hero h1{font-size:30px}
+  .hero .lead{font-size:16px}
+  .sec{padding:44px 0}
+  .contact-box{padding:26px 20px}
+  .callbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--hdr-bg);border-top:1px solid rgba(255,255,255,.16);padding:10px 14px;box-shadow:0 -8px 24px rgba(0,0,0,.22)}
+  .callbar a{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:12px 10px;border-radius:var(--r);font-weight:700;font-size:14px;text-decoration:none}
+  .callbar .cb-call{background:var(--btn-bg);color:var(--btn-fg)}
+  .callbar .cb-mail{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.22)}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<div class="concept" role="note" aria-label="Unofficial concept notice">
+  <div class="wrap">
+    <span class="tag">Unofficial Preview</span>
+    <span>Unofficial website preview created by <strong>Vanpage</strong> — not affiliated with or commissioned by Ignite Plumbing Services (Scotland) LTD.</span>
+  </div>
+</div>
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Ignite Plumbing Services (Scotland) LTD">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c.5 4.5-3 6.5-3 10.5a4.5 4.5 0 0 0 9 0c0-3.5-2.5-6-3-8.5-.5 1.5-2 2-3-2z"/></svg></span>
+      <span class="brand-text">
+        <span class="name">Ignite Plumbing Services (Scotland)</span>
+        <span class="sub">Plumbing &amp; Heating · Hamilton</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#services">Services</a>
+      <a href="#areas">Areas Covered</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="hdr-cta" href="tel:+447920201190">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <span>Call</span><span class="cta-num">&nbsp;07920201190</span>
+    </a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="badge-row">
+          <span class="rating-badge"><span class="stars" aria-hidden="true">★★★★★</span> 4.9/5 on Which? Trusted Traders (98 reviews)</span>
+        </div>
+        <h1>Plumbing, Boilers &amp; Central Heating in Hamilton &amp; Glasgow</h1>
+        <p class="lead">Boiler installations, servicing and repairs, central heating, unvented cylinders, gas safety testing, and power flushing across Lanarkshire.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="tel:+447920201190">Call 07920201190</a>
+          <a class="btn btn-ghost" href="mailto:info@igniteplumbing.com">Email Enquiry</a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <div class="hero-frame">
+          <picture>
+            <source media="(max-width:640px)" srcset="./assets/vp050-hero-sm.jpg">
+            <img src="./assets/vp050-hero.jpg" alt="Modern condensing combi boiler installed with neat copper pipework in a UK home" width="1200" height="675" fetchpriority="high">
+          </picture>
+        </div>
+        <p class="photo-note">Illustrative UK trade imagery used for this unofficial preview; replaced with your own project photos if taken live.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust" aria-label="Verified trust signals">
+    <div class="wrap trust-grid">
+      
+      <div class="trust-card">
+        <div class="trust-label">Which? Trusted Traders</div>
+        <div class="trust-val">4.9 ★</div>
+        <p class="trust-detail">98 verified customer reviews</p>
+      </div>
+      <div class="trust-card">
+        <div class="trust-label">Scottish Limited Company</div>
+        <div class="trust-val">Est. 2019</div>
+        <p class="trust-detail">Company No. SC647250 (Active)</p>
+      </div>
+      <div class="trust-card">
+        <div class="trust-label">Local Coverage</div>
+        <div class="trust-val">Lanarkshire</div>
+        <p class="trust-detail">Hamilton, Glasgow &amp; surrounding areas</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="services">
+    <div class="wrap">
+      <div class="eyebrow">Services Offered</div>
+      <h2>What Ignite Plumbing Services (Scotland) Can Help With</h2>
+      <p class="sec-intro">Ignite Plumbing Services (Scotland) LTD is a Hamilton-based plumbing and heating company incorporated in November 2019, rated 4.9 out of 5 across 98 verified reviews on Which? Trusted Traders.</p>
+      <div class="srv-grid">
+        
+        <div class="srv-card">
+          <h3>Boilers &amp; Gas Heating</h3>
+          <ul class="srv-list">
+            <li>Boiler installation</li><li>Boiler servicing &amp; repair</li><li>Central heating installation &amp; servicing</li><li>Gas safety testing</li><li>Gas cooker installation &amp; repair</li>
+          </ul>
+        </div>
+        <div class="srv-card">
+          <h3>Plumbing &amp; System Care</h3>
+          <ul class="srv-list">
+            <li>Unvented cylinder installation &amp; maintenance</li><li>Underfloor heating</li><li>Power flushing</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-tint" id="areas">
+    <div class="wrap split">
+      <div class="work-frame">
+        <picture>
+          <source media="(max-width:640px)" srcset="./assets/vp050-work-sm.jpg">
+          <img src="./assets/vp050-work.jpg" alt="Clean modern British living room with central heating radiator" width="960" height="720" loading="lazy">
+        </picture>
+        <p class="work-cap">Neat boiler installations, central heating upgrades, and dependable servicing across Hamilton and Glasgow. (Illustrative preview image.)</p>
+      </div>
+      <div>
+        <div class="eyebrow">Local Service Area</div>
+        <h2>Serving Hamilton &amp; Surrounding Areas</h2>
+        <p class="sec-intro" style="margin-bottom:14px">Based in Hamilton, South Lanarkshire, Scotland, covering local residential and commercial enquiries across the following areas:</p>
+        <ul class="area-pills">
+          <li>Hamilton</li><li>South Lanarkshire</li><li>Glasgow</li><li>Lanarkshire &amp; surrounding areas</li>
+        </ul>
+        <div class="accred-box">
+          <strong>Verified Accreditations &amp; Profile</strong>
+          Which? Trusted Trader · Active UK Limited Company (No. SC647250, incorporated 15 November 2019).
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="contact">
+    <div class="wrap">
+      <div class="contact-box">
+        <div>
+          <div class="eyebrow" style="color:#FBBF24">Get In Touch</div>
+          <h2>Request a Quote or Speak With the Team</h2>
+          <p>Tap to call directly from your phone or send an email with details of the work you need in Hamilton and South Lanarkshire, Scotland.</p>
+          <a class="btn btn-primary" href="tel:+447920201190">Call 07920201190</a>
+        </div>
+        <div class="contact-list">
+          <a class="contact-item" href="tel:+447920201190">
+            <span>Telephone</span>
+            <strong>07920201190</strong>
+          </a>
+          <a class="contact-item" href="mailto:info@igniteplumbing.com">
+            <span>Email</span>
+            <strong>info@igniteplumbing.com</strong>
+          </a>
+          <div class="contact-item">
+            <span>Location</span>
+            <strong>Hamilton, South Lanarkshire, Scotland</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div>
+      <strong>Ignite Plumbing Services (Scotland) LTD</strong><br>
+      Registered in the UK · Companies House No. SC647250 · Incorporated 15 November 2019<br>
+      Hamilton, South Lanarkshire, Scotland
+    </div>
+    <div class="foot-note">
+      <strong>Unofficial Concept Disclosure:</strong> This one-page website preview was created independently by Vanpage as an illustrative example only. It is not affiliated with, commissioned by, or endorsed by Ignite Plumbing Services (Scotland) LTD. Public business details are drawn from Companies House and Which? Trusted Traders; photography is illustrative.
+    </div>
+  </div>
+</footer>
+
+<div class="callbar" aria-label="Quick contact actions">
+  <a class="cb-call" href="tel:+447920201190">Call 07920201190</a>
+  <a class="cb-mail" href="mailto:info@igniteplumbing.com">Email Us</a>
+</div>
+</body>
+</html>
